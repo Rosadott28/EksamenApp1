@@ -1,5 +1,4 @@
 // Controller for kundeappen / Hovedmodulen som styrer navigasjon, visninger og kommunikasjon mellom komponentene.
-
 import {
   getCategories,
   getProductsBySearch,
@@ -145,13 +144,13 @@ homeTitle.addEventListener("keydown", (event) => {
 });
 
 const cartButton = document.getElementById("cartButton");
-
 const userMenuButton = document.getElementById("userMenuButton");
 const userMenu = document.getElementById("userMenu");
 const loggedIn = document.getElementById("loggedIn");
 const loggedOut = document.getElementById("loggedOut");
 const defaultUserIcon = userMenuButton.querySelector("img");
 
+//-----------------------------------------
 function showUserThumb() {
   const thumb = sessionStorage.getItem("userThumb");
 
@@ -165,7 +164,6 @@ function showUserThumb() {
 
   userMenuButton.replaceChildren(img);
 }
-
 showUserThumb();
 
 userMenuButton.addEventListener("click", () => {
@@ -390,13 +388,11 @@ userForumView.classList.add("container");
 const forumButton = document.getElementById("forumButton");
 
 forumButton.addEventListener("click", async () => {
-
   if (!sessionStorage.getItem("userToken")) {
-    showMessage("Please log in to view the forum")
+    showMessage("Please log in to view the forum");
     return;
   }
   const messages = await getMessages();
-  console.log("Forum messages:", messages);
   const myMessages = await getMyMessages();
   const users = await getUsers();
   userForumView.refresh(messages, myMessages, users);
@@ -410,56 +406,57 @@ forumButton.addEventListener("click", async () => {
   loginView.remove();
   commentsView.remove();
   orderConfirmationView.remove();
-  userSettingsView.remove()
+  userSettingsView.remove();
 
   document.body.appendChild(userForumView);
 });
 
-  userForumView.addEventListener("publishmessage", async function (evt) {
+//-----------------------------------------
+userForumView.addEventListener("publishmessage", async function (evt) {
+  const heading = evt.messageForm.get("heading");
+  const messageText = evt.messageForm.get("message_text");
+  const message = {
+    heading: heading,
+    message_text: messageText,
+  };
+  const result = await addMessage(message);
 
-    const heading = evt.messageForm.get("heading");
-    const messageText = evt.messageForm.get("message_text");
-    const message = {
-      heading: heading,
-      message_text: messageText
-    }
-    const result = await addMessage(message);
-
-    if (result) {
-      showMessage("Your message has been published");
-      const messages = await getMessages();
-      const myMessages = await getMyMessages();
-      const users = await getUsers();
-      userForumView.refresh(messages, myMessages, users);
-      userForumView.resetForm();
-    } else {
-      showMessage("Your message could not be published");
-    }
-  });
-
-  userForumView.addEventListener("replymessage", async function (evt) {
-
-    const reply = {
-        heading: evt.detail.heading,
-        message_text: evt.detail.message_text
-    };
-
-    const result = await addMessage(reply, evt.detail.thread);
-
-    if (result) {
-        showMessage("Reply published!");
-
-        const messages = await getMessages();
-        const myMessages = await getMyMessages();
-        const users = await getUsers();
-
-        userForumView.refresh(messages, myMessages, users);
-    } else {
-        showMessage("Could not publish reply.");
-    }
+  if (result) {
+    showMessage("Your message has been published");
+    const messages = await getMessages();
+    const myMessages = await getMyMessages();
+    const users = await getUsers();
+    userForumView.refresh(messages, myMessages, users);
+    userForumView.resetForm();
+  } else {
+    showMessage("Your message could not be published");
+  }
 });
-  
-  userForumView.addEventListener("deletemessage", async function (evt) {
+
+//-----------------------------------------
+userForumView.addEventListener("replymessage", async function (evt) {
+  const reply = {
+    heading: evt.detail.heading,
+    message_text: evt.detail.message_text,
+  };
+
+  const result = await addMessage(reply, evt.detail.thread);
+
+  if (result) {
+    showMessage("Reply published!");
+
+    const messages = await getMessages();
+    const myMessages = await getMyMessages();
+    const users = await getUsers();
+
+    userForumView.refresh(messages, myMessages, users);
+  } else {
+    showMessage("Could not publish reply.");
+  }
+});
+
+//-----------------------------------------
+userForumView.addEventListener("deletemessage", async function (evt) {
   const confirm = window.confirm(
     "Are you sure you want to delete this message?",
   );
@@ -477,23 +474,24 @@ forumButton.addEventListener("click", async () => {
     showMessage("Could not delete message.");
   }
 });
-//-----------------------------rateuser-----------------------------
+
+//-----------------------------rateUser-----------------------------
 userForumView.addEventListener("rateuser", async function (evt) {
+  const result = await rateUser(evt.detail);
 
-   const result = await rateUser(evt.detail);
+  if (result) {
+    showMessage("User rated successfully!");
 
-    if (result) {
-        showMessage("User rated successfully!");
+    const messages = await getMessages();
+    const myMessages = await getMyMessages();
+    const users = await getUsers();
 
-        const messages = await getMessages();
-        const myMessages = await getMyMessages();
-        const users = await getUsers();
-
-        userForumView.refresh(messages, myMessages, users);
-    } else {
-        showMessage("Could not rate user.");
-    }
+    userForumView.refresh(messages, myMessages, users);
+  } else {
+    showMessage("Could not rate user.");
+  }
 });
+
 //-----------------------------logoutButton-----------------------------
 const logoutButton = document.getElementById("logoutButton");
 logoutButton.addEventListener("click", async () => {
@@ -507,6 +505,7 @@ logoutButton.addEventListener("click", async () => {
   showHome();
 });
 
+//-----------------------------DeleteUserButton-----------------------------
 const deleteUserButton = document.getElementById("deleteUserButton");
 deleteUserButton.addEventListener("click", async function (evt) {
   const confirm = window.confirm(
@@ -523,6 +522,7 @@ deleteUserButton.addEventListener("click", async function (evt) {
     showMessage("Could not delete user. Please try again.");
   }
 });
+
 //-----------------------------loginButton-----------------------------
 const loginButton = document.getElementById("loginButton");
 
@@ -539,6 +539,7 @@ loginButton.addEventListener("click", () => {
   document.body.appendChild(loginView);
   userMenu.hidden = true;
 });
+
 //-----------------------------productListView-----------------------------
 const productListView = new ProductListView();
 
@@ -679,5 +680,6 @@ loginView.addEventListener("cancelLogin", function (evt) {
   showHome();
 });
 
+//-----------------------------Testbrukere-----------------------------
 //testMedBilde@Bilde.com - bilde
 //testbruker1@gmail.com - 12345678

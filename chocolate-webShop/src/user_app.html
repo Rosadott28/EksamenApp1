@@ -13,6 +13,7 @@
 <body>
 
   <header class="site-header">
+
     <button id="homeButton" aria-label="Home" type="button">
       <img src="./assets/home.svg" alt="" />
     </button>
@@ -21,9 +22,13 @@
       <img src="./assets/forum.png" alt="" />
     </button>
 
+    <h1 id="homeTitle" tabindex="0" role="button">Sukkergris</h1>
+
+      <!-- ----------Log in--------------- -->
     <button id="userMenuButton" type="button" aria-label="Account">
       <img src="./assets/loginIcon.png" alt="" />
     </button>
+
     <div id="userMenu" hidden>
       <div id="loggedOut">
       <h2>Account</h2>
@@ -38,11 +43,11 @@
       </div>
     </div>
 
-
-    <h1 id="homeTitle" tabindex="0" role="button">Sukkergris</h1>
+    <!-- ---------- Cart --------------- -->
     <button id="cartButton" type="button" aria-label="Shopping cart">
       <img src="./assets/cart.svg" alt="" />
     </button>
+
   </header>
 
   <script type="module" src="./modules/user_app/user_main.mjs">

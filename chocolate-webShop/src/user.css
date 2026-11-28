@@ -1,4 +1,4 @@
-/* ------------------------ Farger og variabler ------------------------ */
+/* ------------------------ color ------------------------ */
 :root {
   --espresso: #160d09; /* brødtekst, footer og mørke flater */
   --truffle: #4b2f24; /* Mørk bakgrunn & detaljer */
@@ -11,7 +11,7 @@
   --radius: 8px;
 }
 
-/* ------------------------ Grunnleggende stil ------------------------ */
+/* ------------------------ globalStyle------------------------ */
 * {
   box-sizing: border-box;
 }
@@ -31,7 +31,6 @@ h3 {
   color: var(--truffle);
 }
 
-/* ------------------------ Felles klasser --------------- */
 .container {
   width: 90%;
   max-width: 1200px;
@@ -145,7 +144,7 @@ h3 {
 }
 }
 
-/* ------------------------ Brukermeny ------------------------ */
+/* ------------------------ UserMeny ------------------------ */
 
 #userMenu {
     position: absolute;
@@ -219,7 +218,7 @@ h3 {
 }
 
 
-/* ------------------------ Søkefelt ------------------------ */
+/* ------------------------ Search ------------------------ */
 .search-container {
   display: flex;
   gap: 8px;
@@ -245,7 +244,7 @@ h3 {
   cursor: pointer;
 }
 
-/* ------------------------ Kategorikort ------------------------ */
+/* ------------------------ categoryCard ------------------------ */
 
 .category-card {
   background-color: var(--ivory);
@@ -287,7 +286,7 @@ h3 {
   }
 }
 
-/* ------------------------ Produktkort ------------------------ */
+/* ------------------------ ProductCard ------------------------ */
 
 .product-card {
   background-color: var(--ivory);
@@ -327,7 +326,7 @@ h3 {
   }
 }
 
-/* ------------------------ Tilbakeknapp ------------------------ */
+/* ------------------------ backButton ------------------------ */
 
 .back-button {
   background-color: var(--pearl);
@@ -346,7 +345,7 @@ h3 {
   }
 }
 
-/* ------------------------ Visningsoverskrifter ------------------------ */
+/* ------------------------ viewHeading ------------------------ */
 
 .view-heading {
   color: var(--truffle);
@@ -363,7 +362,7 @@ h3 {
   }
 }
 
-/* ------------------------ Produktliste header ------------------------ */
+/* ------------------------ Productlist header ------------------------ */
 
 .list-header {
   display: flex; /* Overskrift og knapp på siden av hverandre */
@@ -401,7 +400,7 @@ h3 {
   }
 }
 
-/* ------------------------ Produktdetaljer ------------------------ */
+/* ------------------------ ProductDetails ------------------------ */
 
 .detail-card {
   display: flex;
@@ -472,7 +471,7 @@ h3 {
     cursor: pointer;
 }
 
-/* ------------------------ Medlemsmerke ------------------------ */
+/* ------------------------ MemberLabel ------------------------ */
 
 .member-label {
   display: inline-block;
@@ -485,7 +484,7 @@ h3 {
   margin-top: 8px;
 }
 
-/* ------------------------ Lag bruker ------------------------ */
+/* ------------------------ notification  ------------------------ */
 
 .notification-message {
     position: fixed;
@@ -499,7 +498,7 @@ h3 {
 }
 
 
-/* ------------------------ Handlekurv ------------------------ */
+/* ------------------------ Cart ------------------------ */
 
 .cart-total {
     text-align: right;
@@ -698,7 +697,7 @@ h3 {
   }
 }
 
-/* ------------------------ Produktanmeldelser ------------------------ */
+/* ------------------------ productReviews ------------------------ */
 .comments-container {
   margin: 16px;
 }
@@ -726,7 +725,7 @@ h3 {
   
 }
 
-/* ------------------------ Anmeldelsesskjema ------------------------ */
+/* ------------------------ reviewForm ------------------------ */
 
 .review-form {
   display: flex;
@@ -758,6 +757,7 @@ h3 {
 .product-rating {
   font-weight: bold;
 }
+
 /* ------------------------ Forum ------------------------ */
 user-forum-view {
     display: block;
