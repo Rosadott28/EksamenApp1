@@ -68,6 +68,10 @@ export class OrderConfirmationView extends HTMLElement {
     email.textContent = "Email: " + order.email;
     section.appendChild(email);
 
+    const phone = document.createElement("p");
+    phone.textContent = "Phone: " + (order.phone ?? "Not provided");
+    section.appendChild(phone);
+
     const address = document.createElement("p");
     address.textContent =
       "Address: " +
@@ -96,7 +100,18 @@ export class OrderConfirmationView extends HTMLElement {
     products.forEach((product) => {
       const productText = document.createElement("p");
       productText.textContent =
-        product.name + " - " + product.quantity + " × " + product.price + " kr";
+        "Product ID: " +
+        product.id +
+        " - " +
+        product.name +
+        " - " +
+        product.quantity +
+        " × " +
+        product.price +
+        " kr" +
+        " - Total: " +
+        product.price * product.quantity +
+        " kr";
 
       section.appendChild(productText);
     });
@@ -122,16 +137,45 @@ export class OrderConfirmationView extends HTMLElement {
       "Shipping method: " + (method?.type ?? "Unknown");
     section.appendChild(shippingText);
 
-    const estimatedDate = new Date(order.date);
-    estimatedDate.setDate(estimatedDate.getDate() + 3);
+    const estimatedDate = this.calculateEstimatedShippingDate(order);
 
     const shippingDate = document.createElement("p");
     shippingDate.textContent =
-      "Estimated shipping date: " + estimatedDate.toLocaleDateString("en-GB");
+      "Estimated shipping date: " +
+      (estimatedDate
+        ? estimatedDate.toLocaleDateString("en-GB")
+        : "Not available");
 
     section.appendChild(shippingDate);
 
     return section;
+  }
+
+  //-----------------------------------------
+  calculateEstimatedShippingDate(order) {
+    // Beregner tidligste samlede forsendelsesdato
+    const products = JSON.parse(order.content);
+    let estimatedDate = new Date(order.date);
+    let missingShippingDate = false;
+
+    products.forEach((product) => {
+      if (product.stock < product.quantity) {
+        const productDate = new Date(product.expectedShipped);
+
+        if (!product.expectedShipped || Number.isNaN(productDate.getTime())) {
+          //dato mangler, blir til true
+          missingShippingDate = true;
+        } else if (productDate > estimatedDate) {
+          estimatedDate = productDate;
+        }
+      }
+    });
+
+    if (missingShippingDate || Number.isNaN(estimatedDate.getTime())) {
+      return null;
+    }
+
+    return estimatedDate;
   }
 
   //-----------------------------------------
