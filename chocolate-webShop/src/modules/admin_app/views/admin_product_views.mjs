@@ -1,69 +1,68 @@
-//===============================================
+//----------------------------- CategoryView-----------------------------
 export class CategoryView extends HTMLElement {
-    //-----------------------------
-    constructor() {
-        super();
-        this.shadow = this.attachShadow({ mode: "open" });
-    }
+  constructor() {
+    super();
+    this.shadow = this.attachShadow({ mode: "open" });
+  }
 
-    //-----------------------------
-    refresh(data) {
-        if (!data) {
-            return;
-        } //if an error is catched in api_service
+  //-----------------------------------------
+  refresh(data) {
+    if (!data) {
+      return;
+    } //if an error is catched in api_service
 
-        this.shadow.innerHTML = "";
-        for (let value of data) {
-            const div = document.createElement("div");
-            div.innerHTML = `
+    this.shadow.innerHTML = "";
+    for (let value of data) {
+      const div = document.createElement("div");
+      div.innerHTML = `
                 <h2>${value.catName}</h2>
                 <p>${value.catDescr}</p><hr>               
             `;
-            this.shadow.appendChild(div);
+      this.shadow.appendChild(div);
 
-            div.addEventListener("click", (evt) => {
-                const catEvt = new CustomEvent("categoryselect", {
-                    composed: true,
-                    bubbles: true,
-                });
-                catEvt.categoryData = value;
-                this.shadow.dispatchEvent(catEvt);
-            });
-        }
+      div.addEventListener("click", (evt) => {
+        const catEvt = new CustomEvent("categoryselect", {
+          composed: true,
+          bubbles: true,
+        });
+        catEvt.categoryData = value;
+        this.shadow.dispatchEvent(catEvt);
+      });
     }
+  }
 }
 
-//===============================================
+//----------------------------- ProductView-----------------------------
 export class ProductView extends HTMLElement {
-    //-----------------------------
-    constructor() {
-        super();
-        this.shadow = this.attachShadow({ mode: "open" });
-    }
+  constructor() {
+    super();
+    this.shadow = this.attachShadow({ mode: "open" });
+  }
 
-    //-----------------------------
-    refresh(data) {
-        if (!data) {
-            return;
-        } //if an error is catched in api_service
+  //-----------------------------------------
+  refresh(data) {
+    if (!data) {
+      return;
+    } //if an error is catched in api_service
 
-        this.shadow.replaceChildren();
+    this.shadow.replaceChildren();
 
-        const addProductButton = document.createElement("button");
-        const productTableStyle = document.createElement("style");
-        const productTable = document.createElement("table");
-        const productTableBody = document.createElement("tbody");
-        const tableHeaderSection = document.createElement("thead");
-        const headerRow = document.createElement("tr");
-        const productNameHeader = document.createElement("th");
-        const priceNameHeader = document.createElement("th");
-        const actionNameHeader = document.createElement("th");
+    const addProductButton = document.createElement("button");
+    const productTableStyle = document.createElement("style");
+    const productTable = document.createElement("table");
+    const productTableBody = document.createElement("tbody");
+    const tableHeaderSection = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const productNameHeader = document.createElement("th");
+    const priceNameHeader = document.createElement("th");
+    const actionNameHeader = document.createElement("th");
 
-        addProductButton.textContent = "Add product";3
-        productNameHeader.textContent = "Product name";
-        priceNameHeader.textContent = "Price";
-        actionNameHeader.textContent = "Action";
-        productTableStyle.textContent = `
+    addProductButton.textContent = "Add product";
+    3;
+    productNameHeader.textContent = "Product name";
+    priceNameHeader.textContent = "Price";
+    actionNameHeader.textContent = "Action";
+    productTableStyle.textContent = `
         .edit-button, .delete-button {
             border-radius: 999px;
             padding: 6px 14px;
@@ -110,75 +109,73 @@ export class ProductView extends HTMLElement {
                 background-color: var(--pearl);
             }`;
 
-        headerRow.appendChild(productNameHeader);
-        headerRow.appendChild(priceNameHeader);
-        headerRow.appendChild(actionNameHeader);
-        tableHeaderSection.appendChild(headerRow);
-        productTable.appendChild(tableHeaderSection);
-        productTable.appendChild(productTableBody);
+    headerRow.appendChild(productNameHeader);
+    headerRow.appendChild(priceNameHeader);
+    headerRow.appendChild(actionNameHeader);
+    tableHeaderSection.appendChild(headerRow);
+    productTable.appendChild(tableHeaderSection);
+    productTable.appendChild(productTableBody);
 
-        this.shadow.appendChild(addProductButton);
-        this.shadow.appendChild(productTable);
-        this.shadow.appendChild(productTableStyle);
+    this.shadow.appendChild(addProductButton);
+    this.shadow.appendChild(productTable);
+    this.shadow.appendChild(productTableStyle);
 
-        data.forEach((product) => {
-            const productRow = document.createElement("tr");
-            const productNameCell = document.createElement("td");
-            const productPriceCell = document.createElement("td");
-            const productActionCell = document.createElement("td");
-            const editButton = document.createElement("button");
-            const deleteButton = document.createElement("button");
+    data.forEach((product) => {
+      const productRow = document.createElement("tr");
+      const productNameCell = document.createElement("td");
+      const productPriceCell = document.createElement("td");
+      const productActionCell = document.createElement("td");
+      const editButton = document.createElement("button");
+      const deleteButton = document.createElement("button");
 
-            editButton.classList.add("edit-button");
-            deleteButton.classList.add("delete-button");
+      editButton.classList.add("edit-button");
+      deleteButton.classList.add("delete-button");
 
-            productNameCell.textContent = product.name;
-            productPriceCell.textContent = "kr " + product.price + ",-";
-            editButton.textContent = "Edit";
-            deleteButton.textContent = "Delete";
+      productNameCell.textContent = product.name;
+      productPriceCell.textContent = "kr " + product.price + ",-";
+      editButton.textContent = "Edit";
+      deleteButton.textContent = "Delete";
 
-            productTableBody.appendChild(productRow);
-            productRow.appendChild(productNameCell);
-            productRow.appendChild(productPriceCell);
-            productRow.appendChild(productActionCell);
-            productActionCell.appendChild(editButton);
-            productActionCell.appendChild(deleteButton);
+      productTableBody.appendChild(productRow);
+      productRow.appendChild(productNameCell);
+      productRow.appendChild(productPriceCell);
+      productRow.appendChild(productActionCell);
+      productActionCell.appendChild(editButton);
+      productActionCell.appendChild(deleteButton);
 
-            editButton.addEventListener("click", (evt) => {
-                const editProduct = new CustomEvent("editproduct", {
-                    detail: product
-                });
-                this.dispatchEvent(editProduct);
-            });
-
-            deleteButton.addEventListener("click", (evt) => {
-                const deleteProduct = new CustomEvent("deleteproduct", {
-                    detail: product
-                });
-                this.dispatchEvent(deleteProduct);
-            });
+      editButton.addEventListener("click", (evt) => {
+        const editProduct = new CustomEvent("editproduct", {
+          detail: product,
         });
-        addProductButton.addEventListener("click", (evt) => {
-            const addProdEvent = new CustomEvent("showaddproduct", {
-                composed: true,
-                bubbles: true,
-            });
-            this.shadow.dispatchEvent(addProdEvent);
+        this.dispatchEvent(editProduct);
+      });
+
+      deleteButton.addEventListener("click", (evt) => {
+        const deleteProduct = new CustomEvent("deleteproduct", {
+          detail: product,
         });
-    };
-};
+        this.dispatchEvent(deleteProduct);
+      });
+    });
+    addProductButton.addEventListener("click", (evt) => {
+      const addProdEvent = new CustomEvent("showaddproduct", {
+        composed: true,
+        bubbles: true,
+      });
+      this.shadow.dispatchEvent(addProdEvent);
+    });
+  }
+}
 
-
-//===============================================
+//----------------------------- ProductForm-----------------------------
 export class ProductForm extends HTMLElement {
-    //-----------------------------
-    constructor() {
-        super();
+  constructor() {
+    super();
 
-        this.formMode = "add";
+    this.formMode = "add";
 
-        this.shadow = this.attachShadow({ mode: "open" });
-        this.shadow.innerHTML = `
+    this.shadow = this.attachShadow({ mode: "open" });
+    this.shadow.innerHTML = `
         <style>
         :host {
             display: block;
@@ -258,64 +255,63 @@ export class ProductForm extends HTMLElement {
                 <input type="submit" value="Add product">
             </form>
         `;
-        const theForm = this.shadow.querySelector("#theForm");
+    const theForm = this.shadow.querySelector("#theForm");
 
-        this.shadow.querySelector("#cancelAddProduct").addEventListener("click", (evt) => {
-            theForm.reset();
-            this.dispatchEvent(new CustomEvent("canceladdproduct"));
+    this.shadow
+      .querySelector("#cancelAddProduct")
+      .addEventListener("click", (evt) => {
+        theForm.reset();
+        this.dispatchEvent(new CustomEvent("canceladdproduct"));
+      });
+
+    theForm.addEventListener("submit", (evt) => {
+      evt.preventDefault();
+
+      const formData = new FormData(theForm);
+
+      if (this.formMode === "edit") {
+        formData.append("id", this.selectedProduct.id);
+        const updateProduct = new CustomEvent("updateproduct");
+        updateProduct.productForm = formData;
+        this.dispatchEvent(updateProduct);
+      } else {
+        const addProdEvent = new CustomEvent("addproduct", {
+          composed: true,
+          bubbles: true,
         });
+        addProdEvent.productForm = formData;
+        this.dispatchEvent(addProdEvent);
+      }
+    });
+  }
+  //-----------------------------------------
+  prepareEdit(product) {
+    this.formMode = "edit";
+    this.selectedProduct = product;
+    const editFormHeading = this.shadow.querySelector("h2");
+    editFormHeading.textContent = "Edit product - " + product.name;
+    this.shadow.querySelector("#productName").value = product.name;
+    this.shadow.querySelector("#productPrice").value = product.price;
+    this.shadow.querySelector("#categoryId").value = product.catId;
+    this.shadow.querySelector("#productHeading").value = product.descr;
+    this.shadow.querySelector("#productDescription").value =
+      product.description;
+    this.shadow.querySelector("#stock").value = product.stock;
+    this.shadow.querySelector('input[type="submit"]').value = "Save changes";
+  }
+  prepareAdd() {
+    this.formMode = "add";
+    this.selectedProduct = null;
+    const editFormHeading = this.shadow.querySelector("h2");
+    editFormHeading.textContent = "Add Product";
+    this.shadow.querySelector("#theForm").reset();
+    this.shadow.querySelector('input[type="submit"]').value = "Add product";
+  }
+  resetForm() {
+    this.shadow.querySelector("#theForm").reset();
+  }
+}
 
-
-        theForm.addEventListener("submit", (evt) => {
-            evt.preventDefault();
-
-            const formData = new FormData(theForm);
-
-            if (this.formMode === "edit") {
-                formData.append("id", this.selectedProduct.id);
-                const updateProduct = new CustomEvent("updateproduct");
-                updateProduct.productForm = formData;
-                this.dispatchEvent(updateProduct);
-            } else {
-                const addProdEvent = new CustomEvent("addproduct", {
-                    composed: true,
-                    bubbles: true,
-                });
-                addProdEvent.productForm = formData;
-                this.dispatchEvent(addProdEvent);
-            }
-
-        });
-    }
-    prepareEdit(product) {
-        this.formMode = "edit";
-        this.selectedProduct = product;
-        const editFormHeading = this.shadow.querySelector("h2");
-        editFormHeading.textContent = "Edit product - " + product.name;
-        this.shadow.querySelector("#productName").value = product.name;
-        this.shadow.querySelector("#productPrice").value = product.price;
-        this.shadow.querySelector("#categoryId").value = product.catId;
-        this.shadow.querySelector("#productHeading").value = product.descr;
-        this.shadow.querySelector("#productDescription").value = product.description;
-        this.shadow.querySelector("#stock").value = product.stock;
-        this.shadow.querySelector('input[type="submit"]').value = "Save changes";
-    }
-    prepareAdd() {
-        this.formMode = "add";
-        this.selectedProduct = null;
-        const editFormHeading = this.shadow.querySelector("h2");
-        editFormHeading.textContent = "Add Product";
-        this.shadow.querySelector("#theForm").reset();
-        this.shadow.querySelector('input[type="submit"]').value = "Add product";
-    }
-    resetForm() {
-        this.shadow.querySelector("#theForm").reset();
-
-    };
-};
-
-
-//===============================================
 customElements.define("category-view", CategoryView);
 customElements.define("product-view", ProductView);
 customElements.define("product-form", ProductForm);

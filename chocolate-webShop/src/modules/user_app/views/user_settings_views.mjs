@@ -1,34 +1,33 @@
 export class UserSettingsView extends HTMLElement {
-constructor() {
-        super();
-        this.shadow = this.attachShadow({ mode: "open" });
+  constructor() {
+    super();
+    this.shadow = this.attachShadow({ mode: "open" });
 
-        const heading = document.createElement("h2");
-        heading.textContent = "User settings";
-        this.shadow.appendChild(heading);  
+    const heading = document.createElement("h2");
+    heading.textContent = "User settings";
+    this.shadow.appendChild(heading);
 
-        
-        const userSettingsStyle = document.createElement("style");
-        const theForm = document.createElement("form");
-        const usernameLabel = document.createElement("label");
-        const usernameInput = document.createElement("input");
-        const passwordLabel = document.createElement("label");
-        const passwordInput = document.createElement("input");
-        const fullnameLabel = document.createElement("label");
-        const fullnameInput = document.createElement("input");
-        const streetLabel = document.createElement("label");
-        const streetInput = document.createElement("input");
-        const cityLabel = document.createElement("label");
-        const cityInput = document.createElement("input");
-        const zipcodeLabel = document.createElement("label");
-        const zipcodeInput = document.createElement("input");
-        const countryLabel = document.createElement("label");
-        const countryInput = document.createElement("input");
-        const profilePictureLabel = document.createElement("label");
-        const profilePicture = document.createElement("input");
-        const submitButton = document.createElement("input");
+    const userSettingsStyle = document.createElement("style");
+    const theForm = document.createElement("form");
+    const usernameLabel = document.createElement("label");
+    const usernameInput = document.createElement("input");
+    const passwordLabel = document.createElement("label");
+    const passwordInput = document.createElement("input");
+    const fullnameLabel = document.createElement("label");
+    const fullnameInput = document.createElement("input");
+    const streetLabel = document.createElement("label");
+    const streetInput = document.createElement("input");
+    const cityLabel = document.createElement("label");
+    const cityInput = document.createElement("input");
+    const zipcodeLabel = document.createElement("label");
+    const zipcodeInput = document.createElement("input");
+    const countryLabel = document.createElement("label");
+    const countryInput = document.createElement("input");
+    const profilePictureLabel = document.createElement("label");
+    const profilePicture = document.createElement("input");
+    const submitButton = document.createElement("input");
 
-        userSettingsStyle.textContent = `
+    userSettingsStyle.textContent = `
             :host {
                 display: block;
                 max-width: 1200px;
@@ -84,144 +83,133 @@ constructor() {
                 font-weight: 600;
             }
         `;
-        
 
-        theForm.id = "userSettingsForm";
+    theForm.id = "userSettingsForm";
 
-        usernameLabel.textContent = "Email/Username";
-        usernameLabel.htmlFor = "username";
+    usernameLabel.textContent = "Email/Username";
+    usernameLabel.htmlFor = "username";
+    usernameInput.name = "username";
+    usernameInput.id = "username";
+    usernameInput.type = "email";
 
-        usernameInput.name = "username";
-        usernameInput.id = "username";
-        usernameInput.type = "email";
+    passwordLabel.textContent = "Password";
+    passwordLabel.htmlFor = "password";
+    passwordInput.name = "password";
+    passwordInput.id = "password";
+    passwordInput.type = "password";
 
-        passwordLabel.textContent = "Password";
-        passwordLabel.htmlFor = "password";
+    fullnameLabel.textContent = "Full name";
+    fullnameLabel.htmlFor = "fullname";
+    fullnameInput.name = "fullname";
+    fullnameInput.id = "fullname";
+    fullnameInput.type = "text";
 
-        passwordInput.name = "password";
-        passwordInput.id = "password";
-        passwordInput.type = "password";
+    streetLabel.textContent = "Street";
+    streetLabel.htmlFor = "street";
+    streetInput.name = "street";
+    streetInput.id = "street";
+    streetInput.type = "text";
 
-        fullnameLabel.textContent = "Full name";
-        fullnameLabel.htmlFor = "fullname";
+    cityLabel.textContent = "City";
+    cityLabel.htmlFor = "city";
+    cityInput.name = "city";
+    cityInput.id = "city";
+    cityInput.type = "text";
 
-        fullnameInput.name = "fullname";
-        fullnameInput.id = "fullname";
-        fullnameInput.type = "text";
+    zipcodeLabel.textContent = "Zip code";
+    zipcodeLabel.htmlFor = "zipcode";
+    zipcodeInput.name = "zipcode";
+    zipcodeInput.id = "zipcode";
+    zipcodeInput.type = "text";
 
-        streetLabel.textContent = "Street";
-        streetLabel.htmlFor = "street";
+    countryLabel.textContent = "Country";
+    countryLabel.htmlFor = "country";
+    countryInput.name = "country";
+    countryInput.id = "country";
+    countryInput.type = "text";
 
-        streetInput.name = "street";
-        streetInput.id = "street";
-        streetInput.type = "text";
+    profilePictureLabel.textContent = "Image";
+    profilePictureLabel.htmlFor = "profilePicture";
+    profilePicture.name = "img_file";
+    profilePicture.id = "profilePicture";
+    profilePicture.type = "file";
+    profilePicture.accept = ".png, .jpg, .jpeg";
 
-        cityLabel.textContent = "City";
-        cityLabel.htmlFor = "city";
+    submitButton.type = "submit";
+    submitButton.value = "Save changes";
 
-        cityInput.name = "city";
-        cityInput.id = "city";
-        cityInput.type = "text";
+    this.shadow.appendChild(theForm);
+    this.shadow.appendChild(userSettingsStyle);
 
-        zipcodeLabel.textContent = "Zip code";
-        zipcodeLabel.htmlFor = "zipcode";
+    theForm.appendChild(usernameLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(usernameInput);
+    theForm.appendChild(document.createElement("br"));
 
-        zipcodeInput.name = "zipcode";
-        zipcodeInput.id = "zipcode";
-        zipcodeInput.type = "text";
+    theForm.appendChild(passwordLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(passwordInput);
+    theForm.appendChild(document.createElement("br"));
 
-        countryLabel.textContent = "Country";
-        countryLabel.htmlFor = "country";
+    theForm.appendChild(fullnameLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(fullnameInput);
+    theForm.appendChild(document.createElement("br"));
 
-        countryInput.name = "country";
-        countryInput.id = "country";
-        countryInput.type = "text";
+    theForm.appendChild(streetLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(streetInput);
+    theForm.appendChild(document.createElement("br"));
 
-        profilePictureLabel.textContent = "Image";
-        profilePictureLabel.htmlFor = "profilePicture";
+    theForm.appendChild(cityLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(cityInput);
+    theForm.appendChild(document.createElement("br"));
 
-        profilePicture.name = "img_file";
-        profilePicture.id = "profilePicture";
-        profilePicture.type = "file";
-        profilePicture.accept = ".png, .jpg, .jpeg";
+    theForm.appendChild(zipcodeLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(zipcodeInput);
+    theForm.appendChild(document.createElement("br"));
 
-        submitButton.type = "submit";
-        submitButton.value = "Save changes";
+    theForm.appendChild(countryLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(countryInput);
+    theForm.appendChild(document.createElement("br"));
 
-        this.shadow.appendChild(theForm);
-        this.shadow.appendChild(userSettingsStyle);
+    theForm.appendChild(profilePictureLabel);
+    theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(profilePicture);
+    theForm.appendChild(document.createElement("br"));
 
-        theForm.appendChild(usernameLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(usernameInput);
-        theForm.appendChild(document.createElement("br"));
+    theForm.appendChild(submitButton);
 
-        theForm.appendChild(passwordLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(passwordInput);
-        theForm.appendChild(document.createElement("br"));
+    theForm.addEventListener("submit", (evt) => {
+      evt.preventDefault();
 
-        theForm.appendChild(fullnameLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(fullnameInput);
-        theForm.appendChild(document.createElement("br"));
+      const formData = new FormData(theForm);
 
-        theForm.appendChild(streetLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(streetInput);
-        theForm.appendChild(document.createElement("br"));
+      if (!formData.get("password")) {
+        formData.delete("password");
+      }
+      if (profilePicture.files.length === 0) {
+        formData.delete("img_file");
+      }
 
-        theForm.appendChild(cityLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(cityInput);
-        theForm.appendChild(document.createElement("br"));
+      const updateUser = new CustomEvent("updateuser");
+      updateUser.userForm = formData;
+      this.dispatchEvent(updateUser);
+    });
+  }
+  //-----------------------------------------
+  prepareEdit(user) {
+    this.shadow.querySelector("#fullname").value = user.full_name;
+    this.shadow.querySelector("#username").value = user.username;
+    this.shadow.querySelector("#street").value = user.street;
+    this.shadow.querySelector("#city").value = user.city;
+    this.shadow.querySelector("#zipcode").value = user.zipcode;
+    this.shadow.querySelector("#country").value = user.country;
 
-        theForm.appendChild(zipcodeLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(zipcodeInput);
-        theForm.appendChild(document.createElement("br"));
-
-        theForm.appendChild(countryLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(countryInput);
-        theForm.appendChild(document.createElement("br"));
-
-        theForm.appendChild(profilePictureLabel);
-        theForm.appendChild(document.createElement("br"));
-        theForm.appendChild(profilePicture);
-        theForm.appendChild(document.createElement("br"));
-
-        theForm.appendChild(submitButton);
-
-        theForm.addEventListener("submit", (evt) => {
-            evt.preventDefault();
-
-            const formData = new FormData(theForm);
-           
-            if (!formData.get("password")) {
-                formData.delete("password");
-            } 
-            if (profilePicture.files.length === 0) {
-                formData.delete("img_file");
-            }        
-
-            const updateUser = new CustomEvent("updateuser");
-            updateUser.userForm = formData;
-            this.dispatchEvent(updateUser);
-        });
-
-    }
-
-     prepareEdit(user) {
-
-        this.shadow.querySelector("#fullname").value = user.full_name;
-        this.shadow.querySelector("#username").value = user.username;
-        this.shadow.querySelector("#street").value = user.street;
-        this.shadow.querySelector("#city").value = user.city;
-        this.shadow.querySelector("#zipcode").value = user.zipcode;
-        this.shadow.querySelector("#country").value = user.country;
-
-        this.shadow.querySelector('input[type="submit"]').value = "Save changes";
-    }
-};
+    this.shadow.querySelector('input[type="submit"]').value = "Save changes";
+  }
+}
 customElements.define("user-settings-view", UserSettingsView);

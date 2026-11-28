@@ -3,7 +3,7 @@ export class CartView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
-  //-----------------------------
+  //-----------------------------------------
   refresh(data) {
     this.shadow.replaceChildren();
 
@@ -31,6 +31,7 @@ export class CartView extends HTMLElement {
     this.shadow.appendChild(checkoutButton);
   }
 
+  //-----------------------------------------
   createProductContainer(data) {
     const container = document.createElement("div");
     container.classList.add("cart-product-container");
@@ -43,6 +44,7 @@ export class CartView extends HTMLElement {
     return container;
   }
 
+  //-----------------------------------------
   createProductRow(product) {
     const row = document.createElement("div");
     row.classList.add("cart-product-card");
@@ -126,6 +128,7 @@ export class CartView extends HTMLElement {
     return row;
   }
 
+  //-----------------------------------------
   createDeleteButton(product) {
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
@@ -143,6 +146,7 @@ export class CartView extends HTMLElement {
     return deleteButton;
   }
 
+  //-----------------------------------------
   createEmptyCartButton() {
     const emptyButton = document.createElement("button");
     emptyButton.textContent = "Empty shopping cart";
@@ -155,6 +159,7 @@ export class CartView extends HTMLElement {
     return emptyButton;
   }
 
+  //-----------------------------------------
   createCheckoutButton() {
     const button = document.createElement("button");
     button.textContent = "Proceed to checkout";
@@ -168,6 +173,7 @@ export class CartView extends HTMLElement {
     return button;
   }
 
+  //-----------------------------------------
   createCartTotal(data) {
     const total = data.reduce((sum, product) => {
       return sum + product.price * product.quantity;

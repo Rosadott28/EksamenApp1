@@ -3,7 +3,7 @@ export class CommentsView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
-  //-----------------------------
+  //-----------------------------------------
   refresh(comments) {
     this.shadow.replaceChildren();
     this.style.visibility = "hidden";
@@ -36,6 +36,7 @@ export class CommentsView extends HTMLElement {
     container.appendChild(commentsList);
   }
 
+  //-----------------------------------------
   createHeading() {
     const heading = document.createElement("h2");
     heading.classList.add("view-heading");
@@ -44,6 +45,7 @@ export class CommentsView extends HTMLElement {
     return heading;
   }
 
+  //-----------------------------------------
   createBackButton() {
     const button = document.createElement("button");
     button.textContent = "← Back";
@@ -56,6 +58,7 @@ export class CommentsView extends HTMLElement {
     return button;
   }
 
+  //-----------------------------------------
   createEmptyMessage() {
     const message = document.createElement("p");
     message.textContent = "No reviews yet";
@@ -63,6 +66,7 @@ export class CommentsView extends HTMLElement {
     return message;
   }
 
+  //-----------------------------------------
   createCommentsList(comments) {
     const section = document.createElement("section");
 

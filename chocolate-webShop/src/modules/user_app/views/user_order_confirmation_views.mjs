@@ -3,7 +3,7 @@ export class OrderConfirmationView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
-  //-----------------------------
+  //-----------------------------------------
   refresh(order, shippingMethods) {
     this.shadow.replaceChildren();
 
@@ -36,19 +36,24 @@ export class OrderConfirmationView extends HTMLElement {
     this.shadow.appendChild(container);
   }
 
+  //-----------------------------------------
   createHeading(order) {
     const heading = document.createElement("h2");
     heading.textContent = "Order confirmation";
     return heading;
   }
 
+  //-----------------------------------------
   createOrderNumber(order) {
     const orderNumber = document.createElement("p");
-    orderNumber.textContent = "Order number: " + (order.ordernumber ?? order.orderNumber ?? "Not available"); //order.orderNumber henter ordrenummeret fra API-responsen
+    orderNumber.textContent =
+      "Order number: " +
+      (order.ordernumber ?? order.orderNumber ?? "Not available"); //order.orderNumber henter ordrenummeret fra API-responsen
 
     return orderNumber;
   }
 
+  //-----------------------------------------
   createCustomerInfo(order) {
     const section = document.createElement("section");
     const heading = document.createElement("h3");
@@ -78,6 +83,7 @@ export class OrderConfirmationView extends HTMLElement {
     return section;
   }
 
+  //-----------------------------------------
   createOrderProducts(order) {
     const section = document.createElement("section");
 
@@ -98,6 +104,7 @@ export class OrderConfirmationView extends HTMLElement {
     return section;
   }
 
+  //-----------------------------------------
   createShippingInfo(order, shippingMethods) {
     const section = document.createElement("section");
 
@@ -127,6 +134,7 @@ export class OrderConfirmationView extends HTMLElement {
     return section;
   }
 
+  //-----------------------------------------
   createOrderTotal(order, shippingMethods) {
     const section = document.createElement("section");
 

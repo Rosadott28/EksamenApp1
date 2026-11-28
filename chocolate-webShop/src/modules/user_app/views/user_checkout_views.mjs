@@ -3,7 +3,7 @@ export class CheckoutView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
-  //-----------------------------
+  //-----------------------------------------
   refresh(shippingMethods, cart) {
     this.shadow.replaceChildren();
 
@@ -31,6 +31,7 @@ export class CheckoutView extends HTMLElement {
     this.shadow.appendChild(placeOrderButton);
   }
 
+  //-----------------------------------------
   createCustomerForm() {
     const form = document.createElement("form");
     form.classList.add("checkout-form");
@@ -144,6 +145,7 @@ export class CheckoutView extends HTMLElement {
     return form;
   }
 
+  //-----------------------------------------
   createShippingSection(shippingMethods) {
     const section = document.createElement("section");
     section.classList.add("shipping-section");
@@ -194,6 +196,7 @@ export class CheckoutView extends HTMLElement {
     return section;
   }
 
+  //-----------------------------------------
   createOrderSummary(cart, shippingMethods) {
     const section = document.createElement("section");
     section.classList.add("order-summary");
@@ -228,6 +231,7 @@ export class CheckoutView extends HTMLElement {
     return section;
   }
 
+  //-----------------------------------------
   createPlaceOrderButton() {
     const button = document.createElement("button");
     button.textContent = "Place order";

@@ -161,7 +161,7 @@ export class UserForumView extends HTMLElement {
       this.dispatchEvent(publishMessage);
     });
   }
-
+  //-----------------------------------------
   refresh(messages, myMessages, users) {
     this.messageContainer.replaceChildren(); //slik at nettsiden kun viser mld en gang
     this.threadCards = new Map();
@@ -175,20 +175,21 @@ export class UserForumView extends HTMLElement {
     const orderedMessages = messages.slice().reverse();
 
     orderedMessages.forEach((message) => {
-    if (!this.threadCards.has(message.thread)) {
+      if (!this.threadCards.has(message.thread)) {
         this.renderMessage(message, myMessages, users);
-    }
+      }
     });
 
     orderedMessages.forEach((reply) => {
-    const thread = this.threadCards.get(reply.thread);
+      const thread = this.threadCards.get(reply.thread);
 
-    if (reply.id !== thread.rootId) {
+      if (reply.id !== thread.rootId) {
         this.renderReply(reply, users, myMessages, thread.messageCard);
-    }
+      }
     });
   }
 
+  //-----------------------------------------
   renderMessage(message, myMessages, users) {
     const messageCard = document.createElement("div");
     const deleteButton = document.createElement("button");
@@ -201,7 +202,7 @@ export class UserForumView extends HTMLElement {
     deleteButton.textContent = "Delete";
 
     const author = users.find((user) => user.id === message.user_id);
-   
+
     replyInput.type = "text";
     replyInput.placeholder = "Reply...";
     replyInput.required = true;
@@ -226,12 +227,13 @@ export class UserForumView extends HTMLElement {
     }
     this.setupReplyForm(replyForm, replyInput, message);
     this.messageContainer.prepend(messageCard); //prepend passer på at visningen er i rekkefølge
-    this.threadCards.set(message.thread,{
-        rootId: message.id,
-        messageCard: messageCard
+    this.threadCards.set(message.thread, {
+      rootId: message.id,
+      messageCard: messageCard,
     });
   }
 
+  //-----------------------------------------
   setupReplyForm(replyForm, replyInput, message) {
     replyForm.addEventListener("submit", (evt) => {
       evt.preventDefault();
@@ -253,17 +255,19 @@ export class UserForumView extends HTMLElement {
     });
   }
 
-  setUpDeleteButton(deleteButton, message){
+  //-----------------------------------------
+  setUpDeleteButton(deleteButton, message) {
     deleteButton.addEventListener("click", (evt) => {
-        const deleteMessage = new CustomEvent("deletemessage", {
-          detail: message,
-        });
+      const deleteMessage = new CustomEvent("deletemessage", {
+        detail: message,
+      });
 
-        this.dispatchEvent(deleteMessage);
-     });
+      this.dispatchEvent(deleteMessage);
+    });
   }
 
-  createAuthorRow(author){
+  //-----------------------------------------
+  createAuthorRow(author) {
     const authorRow = document.createElement("div");
     const messageAuthor = document.createElement("small");
     const messageRating = document.createElement("small");
@@ -278,10 +282,10 @@ export class UserForumView extends HTMLElement {
     authorRow.appendChild(messageAuthor);
     authorRow.appendChild(messageRating);
     return authorRow;
-
   }
 
-  appendMessageContent(messageCard, message){
+  //-----------------------------------------
+  appendMessageContent(messageCard, message) {
     const messageHeading = document.createElement("h3");
     const line = document.createElement("hr");
     const messageText = document.createElement("p");
@@ -294,34 +298,35 @@ export class UserForumView extends HTMLElement {
     messageCard.appendChild(messageText);
   }
 
+  //-----------------------------------------
   renderReply(reply, users, myMessages, messageCard) {
-        const replyText = document.createElement("p");
-        replyText.classList.add("reply-text");
-        const replyAuthor = users.find((user) => user.id === reply.user_id);
-        replyText.textContent =
-          replyAuthor.username + " replied: " + reply.message;
+    const replyText = document.createElement("p");
+    replyText.classList.add("reply-text");
+    const replyAuthor = users.find((user) => user.id === reply.user_id);
+    replyText.textContent = replyAuthor.username + " replied: " + reply.message;
 
-        const isOwnReply = myMessages.some(
-          (myMessage) => myMessage.id === reply.id,
-        );
-        if (isOwnReply) {
-          const replyDeleteButton = document.createElement("button");
+    const isOwnReply = myMessages.some(
+      (myMessage) => myMessage.id === reply.id,
+    );
+    if (isOwnReply) {
+      const replyDeleteButton = document.createElement("button");
 
-          replyDeleteButton.classList.add("reply-delete-button");
-          replyDeleteButton.textContent = "Delete";
+      replyDeleteButton.classList.add("reply-delete-button");
+      replyDeleteButton.textContent = "Delete";
 
-          replyText.appendChild(replyDeleteButton);
+      replyText.appendChild(replyDeleteButton);
 
-          replyDeleteButton.addEventListener("click", () => {
-            const deleteReply = new CustomEvent("deletemessage", {
-              detail: reply,
-            });
-            this.dispatchEvent(deleteReply);
-          });
-        }
-        messageCard.insertBefore(replyText, messageCard.querySelector("form"));
+      replyDeleteButton.addEventListener("click", () => {
+        const deleteReply = new CustomEvent("deletemessage", {
+          detail: reply,
+        });
+        this.dispatchEvent(deleteReply);
+      });
     }
+    messageCard.insertBefore(replyText, messageCard.querySelector("form"));
+  }
 
+  //-----------------------------------------
   createUserRating(author) {
     const ratingContainer = document.createElement("div");
 
@@ -363,6 +368,7 @@ export class UserForumView extends HTMLElement {
     return ratingContainer;
   }
 
+  //-----------------------------------------
   resetForm() {
     this.shadow.querySelector("form").reset();
     this.shadow.querySelector("form").hidden = true;

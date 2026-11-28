@@ -7,15 +7,15 @@ function createMemberLabel() {
 
   return label;
 }
-//----------------------------- HOME VIEW -----------------------------
 
+//----------------------------- HomeView-----------------------------
 export class HomeView extends HTMLElement {
-  //-----------------------------
+  //-----------------------------------------
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" }); // Oppretter Shadow DOM
   }
-  //-----------------------------
+  //-----------------------------------------
   refresh(data) {
     // Viser kategorilisten
     if (!data) {
@@ -53,6 +53,7 @@ export class HomeView extends HTMLElement {
     this.shadow.appendChild(categoryContainer);
   }
 
+  //-----------------------------------------
   createCategory(category) {
     // Oppretter HTML for én kategori
     const div = document.createElement("div");
@@ -69,6 +70,7 @@ export class HomeView extends HTMLElement {
     return div;
   }
 
+  //-----------------------------------------
   handleCategoryClick(category) {
     // Håndterer klikk på en kategori og sender event med valgt kategori
     const catEvt = new CustomEvent("categorySelect", {
@@ -79,6 +81,7 @@ export class HomeView extends HTMLElement {
     this.shadow.dispatchEvent(catEvt);
   }
 
+  //-----------------------------------------
   createSearchField() {
     // Oppretter søkefeltet med input og knapp
     const searchContainer = document.createElement("div");
@@ -110,6 +113,7 @@ export class HomeView extends HTMLElement {
     return searchContainer;
   }
 
+  //-----------------------------------------
   handleSearch(searchWord) {
     const searchEvt = new CustomEvent("productSearch", {
       composed: true,
@@ -121,17 +125,14 @@ export class HomeView extends HTMLElement {
   }
 }
 
-//----------------------------- END OF HOME VIEW -----------------------------
-
-//----------------------------- PRODUCT LIST VIEW ----------------------------
-
+//----------------------------- ProductListView ----------------------------
 export class ProductListView extends HTMLElement {
-  //-----------------------------
+  //-----------------------------------------
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
-  //-----------------------------
+  //-----------------------------------------
   refresh(data, title) {
     // Viser produktlisten
     if (!data) {
@@ -173,6 +174,7 @@ export class ProductListView extends HTMLElement {
     });
   }
 
+  //-----------------------------------------
   createProduct(product) {
     const productCard = document.createElement("div");
     productCard.classList.add("product-card");
@@ -190,6 +192,7 @@ export class ProductListView extends HTMLElement {
     return productCard;
   }
 
+  //-----------------------------------------
   createProductImage(product) {
     const productImage = document.createElement("img");
     productImage.src = getProductThumbUrl(product);
@@ -198,6 +201,7 @@ export class ProductListView extends HTMLElement {
     return productImage;
   }
 
+  //-----------------------------------------
   createProductInfo(product) {
     const productInfo = document.createElement("div");
 
@@ -216,6 +220,7 @@ export class ProductListView extends HTMLElement {
     return productInfo;
   }
 
+  //-----------------------------------------
   handleProductClick(product) {
     const productEvt = new CustomEvent("productSelect", {
       composed: true,
@@ -226,6 +231,7 @@ export class ProductListView extends HTMLElement {
     this.shadow.dispatchEvent(productEvt);
   }
 
+  //-----------------------------------------
   createBackButton() {
     const backButton = document.createElement("button");
     backButton.textContent = "← Back";
@@ -238,6 +244,7 @@ export class ProductListView extends HTMLElement {
     return backButton;
   }
 
+  //-----------------------------------------
   handleBackClick() {
     const backEvt = new CustomEvent("backClick", {
       composed: true,
@@ -248,16 +255,14 @@ export class ProductListView extends HTMLElement {
   }
 }
 
-//------------------------ END OF PRODUCT LIST VIEW --------------------------
-
-//------------------------------PRODUCT DETAIL VIEW-----------------------------
-
+//------------------------------ProductDetailView-----------------------------
 export class ProductDetailView extends HTMLElement {
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
-  //-----------------------------
+
+  //-----------------------------------------
   refresh(data) {
     // Viser produktdetaljer
     if (!data) {
@@ -298,6 +303,7 @@ export class ProductDetailView extends HTMLElement {
     this.shadow.appendChild(productCard);
   }
 
+  //-----------------------------------------
   createImageContainer(data) {
     //bildet og rabattmerket
     const imageContainer = document.createElement("div");
@@ -315,6 +321,7 @@ export class ProductDetailView extends HTMLElement {
     return imageContainer;
   }
 
+  //-----------------------------------------
   createProductImage(data) {
     //lager bildet.
     const productImage = document.createElement("img");
@@ -324,6 +331,7 @@ export class ProductDetailView extends HTMLElement {
     return productImage;
   }
 
+  //-----------------------------------------
   createDiscountBadge(data) {
     if (data.discount === 0) {
       return null;
@@ -336,6 +344,7 @@ export class ProductDetailView extends HTMLElement {
     return discount;
   }
 
+  //-----------------------------------------
   createProductInfo(data) {
     const productInfo = document.createElement("div");
 
@@ -375,6 +384,7 @@ export class ProductDetailView extends HTMLElement {
     return productInfo;
   }
 
+  //-----------------------------------------
   createBuyButton(data) {
     const buyButton = document.createElement("button");
     buyButton.textContent = "Buy this item";
@@ -391,6 +401,7 @@ export class ProductDetailView extends HTMLElement {
     return buyButton;
   }
 
+  //-----------------------------------------
   createProductRating(data) {
     const rating = document.createElement("p");
     rating.classList.add("product-rating");
@@ -418,6 +429,7 @@ export class ProductDetailView extends HTMLElement {
     return rating;
   }
 
+  //-----------------------------------------
   updateProductRating(data) {
     const oldRating = this.shadow.querySelector(".product-rating");
     const newRating = this.createProductRating(data);
@@ -427,6 +439,7 @@ export class ProductDetailView extends HTMLElement {
     }
   }
 
+  //-----------------------------------------
   createCommentsButton(data) {
     const button = document.createElement("button");
     button.textContent = "Show comments";
@@ -443,6 +456,7 @@ export class ProductDetailView extends HTMLElement {
     return button;
   }
 
+  //-----------------------------------------
   createReviewForm(data) {
     const form = document.createElement("form");
     form.classList.add("review-form");
@@ -463,6 +477,7 @@ export class ProductDetailView extends HTMLElement {
     return form;
   }
 
+  //-----------------------------------------
   handleReviewSubmit(form, data) {
     const formData = new FormData(form);
 
@@ -479,6 +494,7 @@ export class ProductDetailView extends HTMLElement {
     this.dispatchEvent(reviewEvent);
   }
 
+  //-----------------------------------------
   createRatingSelect() {
     const select = document.createElement("select");
     select.name = "rating";
@@ -496,6 +512,7 @@ export class ProductDetailView extends HTMLElement {
     return select;
   }
 
+  //-----------------------------------------
   resetReviewForm() {
     const form = this.shadow.querySelector(".review-form");
 
@@ -504,6 +521,7 @@ export class ProductDetailView extends HTMLElement {
     }
   }
 
+  //-----------------------------------------
   createCommentInput() {
     const commentInput = document.createElement("textarea");
     commentInput.name = "comment_text";
@@ -515,6 +533,7 @@ export class ProductDetailView extends HTMLElement {
     return commentInput;
   }
 
+  //-----------------------------------------
   createReviewButton() {
     const button = document.createElement("button");
     button.type = "submit";
@@ -524,6 +543,7 @@ export class ProductDetailView extends HTMLElement {
     return button;
   }
 
+  //-----------------------------------------
   createStockInfo(data) {
     const stockInfo = document.createElement("div");
 
@@ -548,6 +568,7 @@ export class ProductDetailView extends HTMLElement {
     return stockInfo;
   }
 
+  //-----------------------------------------
   createBackButton() {
     const backButton = document.createElement("button");
     backButton.textContent = "← Back";
@@ -560,6 +581,7 @@ export class ProductDetailView extends HTMLElement {
     return backButton;
   }
 
+  //-----------------------------------------
   handleBackClick() {
     const backEvt = new CustomEvent("backClick", {
       composed: true,
@@ -569,7 +591,6 @@ export class ProductDetailView extends HTMLElement {
     this.shadow.dispatchEvent(backEvt);
   }
 }
-
 //------------------------ END OF PRODUCT DETAIL VIEW --------------------------
 
 customElements.define("home-view", HomeView); // Registrerer en Web Component i nettleseren
