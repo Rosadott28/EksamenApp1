@@ -4,6 +4,11 @@ export class UserForumView extends HTMLElement {
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
+    
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "./user.css";
+    this.shadow.appendChild(styleLink);
 
     const heading = document.createElement("h2");
     heading.textContent = "Sukkergris Forum";
@@ -17,110 +22,13 @@ export class UserForumView extends HTMLElement {
     const messageContainer = document.createElement("div");
     this.messageContainer = messageContainer;
 
-    const forumStyle = document.createElement("style");
+
     const theForm = document.createElement("form");
     const headingLabel = document.createElement("label");
     const headingInput = document.createElement("input");
     const messageLabel = document.createElement("label");
     const messageInput = document.createElement("textarea");
     const publishButton = document.createElement("button");
-
-    forumStyle.textContent = `
-            
-            form[hidden] {
-            display: none;
-        }
-
-        form input,
-        form textarea {
-            width: 100%;
-            padding: 8px;
-            font: inherit;
-            box-sizing: border-box;
-            background-color: var(--ivory);
-            color: var(--espresso);
-            border: 1px solid var(--truffle);
-            border-radius: var(--radius);
-        }
-
-        form textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-        .message-card {
-            background-color: var(--ivory);
-            border: 1px solid var(--truffle);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin: 16px 0;
-        }
-
-        .message-card h3 {
-            color: var(--cocoa);
-            font-size: 24px;
-            margin: 0 0 8px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .message-card p {
-            color: var(--espresso);
-            margin: 0;
-            flex: 1;
-        }
-        .delete-button {
-            border-radius: 999px;
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 12px;
-            margin-right: 8px;
-            background-color: var(--ivory);
-            border: 2px solid #B42318;
-            color: #B42318 ;
-            display: block;
-            margin-left: auto;
-        }
-        .message-card .reply-text {
-            background-color: var(--pearl);
-            border-left: 3px solid var(--truffle);
-            padding: 10px;
-            margin: 8px 0 8px 20px;
-            border-radius: 4px;
-        }
-            .reply-delete-button {
-            background-color: transparent;
-            color: var(--espresso);
-            border: none;
-            text-align: left;
-            padding: 10px 8px;
-            font-weight: normal;
-            display: block;
-            margin-left: auto;
-        }
-
-        .reply-delete-button:hover {
-            color: #B42318;
-            text-decoration: underline;
-        }
-        .author-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px; 
-            flex-wrap: wrap; 
-        }
-        .star-button {
-            background: none;
-            border: none;
-            padding: 2px;
-            cursor: pointer;
-            color: var(--espresso);
-            font-size: 24px;
-        }
-
-        `;
 
     theForm.hidden = true;
     headingInput.name = "heading";
@@ -145,7 +53,6 @@ export class UserForumView extends HTMLElement {
     theForm.appendChild(publishButton);
     this.shadow.appendChild(theForm);
     this.shadow.appendChild(messageContainer);
-    this.shadow.appendChild(forumStyle);
 
     newPostButton.addEventListener("click", (evt) => {
       theForm.hidden = !theForm.hidden;

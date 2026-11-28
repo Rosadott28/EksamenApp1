@@ -39,6 +39,20 @@ h3 {
     color: var(--truffle);
 }
 
+.site-header {
+    background-color: var(--truffle);
+    color: var(--pearl);
+    padding: var(--spacing);
+    text-align: center;
+    position: relative;
+    margin: 0 -24px;
+}
+
+.site-header h1 {
+    color: var(--pearl);
+    margin: 0 auto;
+    width: fit-content;
+}
 
 .hidden {
     display: none;

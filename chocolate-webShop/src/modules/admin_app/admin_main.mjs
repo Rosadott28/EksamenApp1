@@ -1,9 +1,7 @@
 // Controller for admin app
 import {
-  getCategories,
   getAllProducts,
   addProduct,
-  getProductsByCategory,
   adminLogin,
   updateProduct,
   deleteProduct,
@@ -12,7 +10,6 @@ import {
 } from "../api_service.mjs";
 
 import {
-  CategoryView,
   ProductForm,
   ProductView,
 } from "./views/admin_product_views.mjs";

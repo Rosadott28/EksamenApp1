@@ -1,37 +1,3 @@
-//----------------------------- CategoryView-----------------------------
-export class CategoryView extends HTMLElement {
-  constructor() {
-    super();
-    this.shadow = this.attachShadow({ mode: "open" });
-  }
-
-  //-----------------------------------------
-  refresh(data) {
-    if (!data) {
-      return;
-    } //if an error is catched in api_service
-
-    this.shadow.innerHTML = "";
-    for (let value of data) {
-      const div = document.createElement("div");
-      div.innerHTML = `
-                <h2>${value.catName}</h2>
-                <p>${value.catDescr}</p><hr>               
-            `;
-      this.shadow.appendChild(div);
-
-      div.addEventListener("click", (evt) => {
-        const catEvt = new CustomEvent("categoryselect", {
-          composed: true,
-          bubbles: true,
-        });
-        catEvt.categoryData = value;
-        this.shadow.dispatchEvent(catEvt);
-      });
-    }
-  }
-}
-
 //----------------------------- ProductView-----------------------------
 export class ProductView extends HTMLElement {
   constructor() {
@@ -58,7 +24,6 @@ export class ProductView extends HTMLElement {
     const actionNameHeader = document.createElement("th");
 
     addProductButton.textContent = "Add product";
-    3;
     productNameHeader.textContent = "Product name";
     priceNameHeader.textContent = "Price";
     actionNameHeader.textContent = "Action";
@@ -175,8 +140,12 @@ export class ProductForm extends HTMLElement {
     this.formMode = "add";
 
     this.shadow = this.attachShadow({ mode: "open" });
-    this.shadow.innerHTML = `
-        <style>
+    const formStyle = document.createElement("style");
+    const formHeading = document.createElement("h2");
+    const line = document.createElement("hr");
+    const productForm = document.createElement("form");
+
+    formStyle.textContent = `
         :host {
             display: block;
             max-width: 800px;
@@ -197,7 +166,7 @@ export class ProductForm extends HTMLElement {
                 font-size: 16px;
                 box-sizing: border-box;
             }
-                label {
+            label {
                 display: inline-block;
                 margin-top: 12px;
                 margin-bottom: 5px;
@@ -211,14 +180,12 @@ export class ProductForm extends HTMLElement {
                 cursor: pointer;
                 margin-top: 12px;
             }
-
             button[type="button"] {
                 background-color: var(--ivory);
                 color: var(--espresso);
                 border: 2px solid var(--truffle);
                 margin-right: 8px;
             }
-
             input[type="submit"] {
                 background-color: var(--powder);
                 color: var(--espresso);
@@ -226,35 +193,129 @@ export class ProductForm extends HTMLElement {
                 font-weight: 600;
             }
         }
-        </style>
-            <h2>Add product</h2>
-            <hr>
-            <form id="theForm">
-                <label for="productName">Product name</label><br>
-                <input name="name" id="productName" type="text" required><br>
+    `;
 
-                <label for="productPrice">Price</label><br>
-                <input name="price" id="productPrice" type="number" min="0" step="0.01"><br>
+    formHeading.textContent = "Add product";
+    productForm.id = "theForm";
 
-                <label for="categoryId">Category ID</label><br>
-                <input name="catID" id="categoryId" type="number" min="1" max="7"><br>
+    const nameLabel = document.createElement("label");
+    const nameInput = document.createElement("input");
+    const priceLabel = document.createElement("label");
+    const priceInput = document.createElement("input");
+    const categoryLabel = document.createElement("label");
+    const categoryInput = document.createElement("input");
+    const headingLabel = document.createElement("label");
+    const headingInput = document.createElement("input");
+    const descriptionLabel = document.createElement("label");
+    const descriptionInput = document.createElement("textarea");
+    const stockLabel = document.createElement("label");
+    const stockInput = document.createElement("input");
+    const imageLabel = document.createElement("label");
+    const imageInput = document.createElement("input");
+    const cancelButton = document.createElement("button");
+    const submitButton = document.createElement("input");
 
-                <label for="productHeading">Heading</label><br>
-                <input name="heading" id="productHeading" type="text"><br>
+    nameLabel.htmlFor = "productName";
+    nameLabel.textContent = "Product name";
+    nameInput.name = "name";
+    nameInput.id = "productName";
+    nameInput.type = "text";
+    nameInput.required = true;
 
-                <label for="productDescription">Description</label><br>
-                <textarea name="description" id="productDescription" rows="3"></textarea><br>
+    priceLabel.htmlFor = "productPrice";
+    priceLabel.textContent = "Price";
+    priceInput.name = "price";
+    priceInput.id = "productPrice";
+    priceInput.type = "number";
+    priceInput.min = "0";
+    priceInput.step = "0.01";
 
-                <label for="stock">Stock</label><br>
-                <input name="stock" id="stock" type="number" min="0" step="1"><br>
+    categoryLabel.htmlFor = "categoryId";
+    categoryLabel.textContent = "Category ID";
+    categoryInput.name = "catID";
+    categoryInput.id = "categoryId";
+    categoryInput.type = "number";
+    categoryInput.min = "1";
+    categoryInput.max = "7";
 
-                <label for="productImage">Image</label><br>
-                <input name="img_file" id="productImage" type="file" accept=".png, .jpg, .jpeg"><br><hr>
-                
-                <button type="button" id="cancelAddProduct">Cancel</button>
-                <input type="submit" value="Add product">
-            </form>
-        `;
+    headingLabel.htmlFor = "productHeading";
+    headingLabel.textContent = "Heading";
+    headingInput.name = "heading";
+    headingInput.id = "productHeading";
+    headingInput.type = "text";
+
+    descriptionLabel.htmlFor = "productDescription";
+    descriptionLabel.textContent = "Description";
+    descriptionInput.name = "description";
+    descriptionInput.id = "productDescription";
+    descriptionInput.rows = 3;
+
+    stockLabel.htmlFor = "stock";
+    stockLabel.textContent = "Stock";
+    stockInput.name = "stock";
+    stockInput.id = "stock";
+    stockInput.type = "number";
+    stockInput.min = "0";
+    stockInput.step = "1";
+
+    imageLabel.htmlFor = "productImage";
+    imageLabel.textContent = "Image";
+    imageInput.name = "img_file";
+    imageInput.id = "productImage";
+    imageInput.type = "file";
+    imageInput.accept = ".png, .jpg, .jpeg";
+
+    cancelButton.type = "button";
+    cancelButton.id = "cancelAddProduct";
+    cancelButton.textContent = "Cancel";
+
+    submitButton.type = "submit";
+    submitButton.value = "Add product";
+
+    productForm.appendChild(nameLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(nameInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(priceLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(priceInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(categoryLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(categoryInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(headingLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(headingInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(descriptionLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(descriptionInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(stockLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(stockInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(imageLabel);
+    productForm.appendChild(document.createElement("br"));
+    productForm.appendChild(imageInput);
+    productForm.appendChild(document.createElement("br"));
+
+    productForm.appendChild(document.createElement("hr"));
+    productForm.appendChild(cancelButton);
+    productForm.appendChild(submitButton);
+
+    this.shadow.appendChild(formStyle);
+    this.shadow.appendChild(formHeading);
+    this.shadow.appendChild(line);
+    this.shadow.appendChild(productForm);
+
     const theForm = this.shadow.querySelector("#theForm");
 
     this.shadow
@@ -284,6 +345,7 @@ export class ProductForm extends HTMLElement {
       }
     });
   }
+
   //-----------------------------------------
   prepareEdit(product) {
     this.formMode = "edit";
@@ -299,6 +361,8 @@ export class ProductForm extends HTMLElement {
     this.shadow.querySelector("#stock").value = product.stock;
     this.shadow.querySelector('input[type="submit"]').value = "Save changes";
   }
+
+  //-----------------------------------------
   prepareAdd() {
     this.formMode = "add";
     this.selectedProduct = null;
@@ -307,11 +371,11 @@ export class ProductForm extends HTMLElement {
     this.shadow.querySelector("#theForm").reset();
     this.shadow.querySelector('input[type="submit"]').value = "Add product";
   }
+
+  //-----------------------------------------
   resetForm() {
     this.shadow.querySelector("#theForm").reset();
   }
 }
-
-customElements.define("category-view", CategoryView);
 customElements.define("product-view", ProductView);
 customElements.define("product-form", ProductForm);
