@@ -79,6 +79,35 @@ async function prepareView(view) {
   });
 }
 
+//-----------------------------Navigation-----------------------------
+function removeAllViews() {
+  homeView.remove();
+  productListView.remove();
+  productDetailView.remove();
+  cartView.remove();
+  checkoutView.remove();
+  registrationView.remove();
+  orderConfirmationView.remove();
+  commentsView.remove();
+  loginView.remove();
+  userSettingsView.remove();
+  userForumView.remove();
+}
+
+//-----------------------------------------
+async function displayView(view) {
+  // Klargjør og viser valgt visning
+  removeAllViews();
+  await prepareView(view);
+  view.style.visibility = "visible";
+}
+
+//-----------------------------------------
+async function restoreHome() {
+  // Gjenoppretter hjem ved navigasjonsfeil
+  history.replaceState({ view: "home" }, "");
+  await showHome(false);
+}
 //------------------------------homeView-----------------------------
 const homeView = new HomeView(); // Oppretter en instans av HomeView
 
@@ -86,6 +115,8 @@ const categories = await getCategories(); // Henter kategorier fra API og venter
 
 homeView.refresh(categories);
 document.body.appendChild(homeView);
+
+history.replaceState({ view: "home" }, ""); // Registrerer hjemmesiden i nettleserhistorikken
 
 homeView.addEventListener("categorySelect", async (event) => {
   const products = await getProductsByCategory(event.categoryData.id);
@@ -96,6 +127,16 @@ homeView.addEventListener("categorySelect", async (event) => {
 
   homeView.remove();
   productListView.style.visibility = "visible";
+
+  // Registrerer valgt kategori
+  history.pushState(
+    {
+      view: "category",
+      categoryId: event.categoryData.id,
+      categoryName: event.categoryData.catName,
+    },
+    "",
+  );
 });
 
 homeView.addEventListener("productSearch", async (event) => {
@@ -106,13 +147,22 @@ homeView.addEventListener("productSearch", async (event) => {
 
   homeView.remove();
   productListView.style.visibility = "visible";
+
+  // Registrerer søkeresultater i historikken
+  history.pushState(
+    {
+      view: "search",
+      searchWord: event.searchWord,
+    },
+    "",
+  );
 });
 
 //-----------------------------header-----------------------------
 
 const homeButton = document.getElementById("homeButton");
 
-async function showHome() {
+async function showHome(addToHistory = true) {
   await prepareView(homeView);
 
   // Fjerner andre visninger
@@ -128,6 +178,10 @@ async function showHome() {
   userForumView.remove();
 
   homeView.style.visibility = "visible";
+
+  if (addToHistory && history.state?.view !== "home") {
+    history.pushState({ view: "home" }, "");
+  }
 }
 
 homeButton.addEventListener("click", showHome);
@@ -189,7 +243,8 @@ cartView.addEventListener("checkoutClick", async () => {
 
   shippingMethods = await getShippingMethods();
 
-  if (!Array.isArray(shippingMethods) || shippingMethods.length === 0) { // Kontrollerer tilgjengelige fraktmetoder
+  if (!Array.isArray(shippingMethods) || shippingMethods.length === 0) {
+    // Kontrollerer tilgjengelige fraktmetoder
     showMessage("No shipping methods available. Please try again later.");
     return;
   }
@@ -200,6 +255,9 @@ cartView.addEventListener("checkoutClick", async () => {
 
   cartView.remove();
   checkoutView.style.visibility = "visible";
+
+  // Registrerer checkout i historikken
+  history.pushState({ view: "checkout" }, "");
 });
 
 // Oppdaterer antallet i handlekurven og beregner prisene på nytt
@@ -251,6 +309,8 @@ cartButton.addEventListener("click", async () => {
   userForumView.remove();
 
   cartView.style.visibility = "visible";
+
+  history.pushState({ view: "cart" }, "");
 });
 
 //-----------------------------checkoutView-----------------------------
@@ -305,6 +365,9 @@ checkoutView.addEventListener("placeOrder", async (event) => {
 
       checkoutView.remove();
       orderConfirmationView.style.visibility = "visible";
+
+      history.replaceState({ view: "confirmation" }, "");
+
       isOrdering = false;
     } else {
       isOrdering = false;
@@ -334,6 +397,7 @@ createUserButton.addEventListener("click", () => {
   userSettingsView.remove();
   userForumView.remove();
   userMenu.hidden = true;
+  history.pushState({ view: "registration" }, "");
 });
 
 //-----------------------------UserSettingsView-----------------------------
@@ -364,6 +428,7 @@ editUserButton.addEventListener("click", async () => {
 
   document.body.appendChild(userSettingsView);
   userMenu.hidden = true;
+  history.pushState({ view: "settings" }, "");
 });
 
 userSettingsView.addEventListener("updateuser", async function (evt) {
@@ -414,6 +479,7 @@ forumButton.addEventListener("click", async () => {
   userSettingsView.remove();
 
   document.body.appendChild(userForumView);
+  history.pushState({ view: "forum" }, "");
 });
 
 //-----------------------------------------
@@ -543,12 +609,16 @@ loginButton.addEventListener("click", () => {
 
   document.body.appendChild(loginView);
   userMenu.hidden = true;
+
+  history.pushState({ view: "login" }, "");
 });
 
 //-----------------------------productListView-----------------------------
 const productListView = new ProductListView();
 
-productListView.addEventListener("backClick", showHome);
+productListView.addEventListener("backClick", () => {
+  history.back();
+});
 
 // Henter valgt produkt
 productListView.addEventListener("productSelect", async (event) => {
@@ -564,6 +634,15 @@ productListView.addEventListener("productSelect", async (event) => {
 
   productListView.remove();
   productDetailView.style.visibility = "visible";
+
+  // Registrerer valgt produkt
+  history.pushState(
+    {
+      view: "product",
+      productId: event.productData.id,
+    },
+    "",
+  );
 });
 
 //-----------------------------productDetailView-----------------------------
@@ -617,11 +696,8 @@ productDetailView.addEventListener("submitReview", async (event) => {
   }
 });
 
-productDetailView.addEventListener("backClick", async () => {
-  await prepareView(productListView);
-
-  productDetailView.remove();
-  productListView.style.visibility = "visible";
+productDetailView.addEventListener("backClick", () => {
+  history.back();
 });
 
 const commentsView = new CommentsView();
@@ -634,13 +710,18 @@ productDetailView.addEventListener("showComments", async (event) => {
 
   productDetailView.remove();
   document.body.appendChild(commentsView);
+
+  history.pushState(
+    {
+      view: "comments",
+      productId: productId,
+    },
+    "",
+  );
 });
 
-commentsView.addEventListener("backClick", async () => {
-  await prepareView(productDetailView);
-
-  commentsView.remove();
-  productDetailView.style.visibility = "visible";
+commentsView.addEventListener("backClick", () => {
+  history.back();
 });
 
 //-----------------------------registrationView-----------------------------
@@ -684,6 +765,187 @@ loginView.addEventListener("loginuser", async function (evt) {
 
 loginView.addEventListener("cancelLogin", function (evt) {
   showHome();
+});
+
+//-----------------------------Browser history-----------------------------
+async function restoreCategory(state) {
+  const products = await getProductsByCategory(state.categoryId);
+
+  if (!products) {
+    await restoreHome();
+    return;
+  }
+
+  productListView.refresh(products, state.categoryName);
+
+  await displayView(productListView);
+}
+
+//-----------------------------------------
+async function restoreSearch(state) {
+  const products = await getProductsBySearch(state.searchWord);
+
+  if (!products) {
+    await restoreHome();
+    return;
+  }
+
+  productListView.refresh(products, "Search results");
+
+  await displayView(productListView);
+}
+
+//-----------------------------------------
+async function restoreProduct(state) {
+  // Gjenoppretter valgt produkt
+  const product = await getProductById(state.productId);
+
+  if (!product) {
+    await restoreHome();
+    return;
+  }
+
+  productDetailView.refresh(product);
+
+  await displayView(productDetailView);
+}
+
+//-----------------------------------------
+async function restoreCart() {
+  // Gjenoppretter handlekurven
+  cartView.refresh(cart);
+
+  await displayView(cartView);
+}
+
+//-----------------------------------------
+async function restoreCheckout() {
+  if (cart.length === 0) {
+    await restoreHome();
+    return;
+  }
+
+  shippingMethods = await getShippingMethods();
+
+  if (!Array.isArray(shippingMethods) || shippingMethods.length === 0) {
+    showMessage("No shipping methods available.");
+    await restoreHome();
+    return;
+  }
+
+  checkoutView.refresh(shippingMethods, cart);
+
+  await displayView(checkoutView);
+}
+
+//-----------------------------------------
+async function restoreConfirmation() {
+  if (!orderConfirmationView.shadow.children.length) {
+    await restoreHome();
+    return;
+  }
+
+  await displayView(orderConfirmationView);
+}
+
+//-----------------------------------------
+async function restoreComments(state) {
+  const comments = await getProductComments(state.productId);
+
+  if (!comments) {
+    await restoreHome();
+    return;
+  }
+
+  commentsView.refresh(comments);
+
+  removeAllViews();
+  document.body.appendChild(commentsView);
+}
+
+//-----------------------------------------
+function restoreLogin() {
+  removeAllViews();
+  document.body.appendChild(loginView);
+  userMenu.hidden = true;
+}
+
+//-----------------------------------------
+function restoreRegistration() {
+  removeAllViews();
+  document.body.appendChild(registrationView);
+  userMenu.hidden = true;
+}
+
+//-----------------------------------------
+async function restoreSettings() {
+  if (!sessionStorage.getItem("userToken")) {
+    await restoreHome();
+    return;
+  }
+
+  const users = await getUsers();
+
+  const user = users?.find(
+    (item) => item.username === sessionStorage.getItem("userUsername"),
+  );
+
+  if (!user) {
+    showMessage("Could not load user information.");
+    await restoreHome();
+    return;
+  }
+
+  userSettingsView.prepareEdit(user);
+
+  removeAllViews();
+  document.body.appendChild(userSettingsView);
+  userMenu.hidden = true;
+}
+
+//-----------------------------------------
+async function restoreForum() {
+  if (!sessionStorage.getItem("userToken")) {
+    await restoreHome();
+    return;
+  }
+
+  const messages = await getMessages();
+  const myMessages = await getMyMessages();
+  const users = await getUsers();
+
+  userForumView.refresh(messages, myMessages, users);
+
+  removeAllViews();
+  document.body.appendChild(userForumView);
+}
+
+// Popstate, Håndterer nettleserens tilbake- og fremknapper
+window.addEventListener("popstate", async (event) => {
+  const state = event.state;
+
+  if (!state) {
+    return;
+  }
+
+  const views = {
+    home: () => showHome(false),
+    category: restoreCategory,
+    search: restoreSearch,
+    product: restoreProduct,
+    cart: restoreCart,
+    checkout: restoreCheckout,
+    confirmation: restoreConfirmation,
+    comments: restoreComments,
+    login: restoreLogin,
+    registration: restoreRegistration,
+    settings: restoreSettings,
+    forum: restoreForum,
+  };
+
+  if (Object.hasOwn(views, state.view)) {
+    await views[state.view](state);
+  }
 });
 
 //-----------------------------Testbrukere-----------------------------
