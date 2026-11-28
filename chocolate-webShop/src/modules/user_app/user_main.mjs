@@ -573,6 +573,7 @@ let isSubmittingReview = false;
 
 productDetailView.addEventListener("buyProduct", (event) => {
   addToCart(event.detail);
+  showMessage("Added to shopping cart!");
 });
 
 productDetailView.addEventListener("submitReview", async (event) => {
