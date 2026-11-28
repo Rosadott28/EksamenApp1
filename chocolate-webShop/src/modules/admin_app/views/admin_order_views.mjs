@@ -10,6 +10,12 @@ export class OrderView extends HTMLElement {
     } //if an error is catched in api_service
 
     this.shadow.replaceChildren();
+
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "./admin.css";
+    this.shadow.appendChild(styleLink);
+    
     if (orders.length === 0) {
       const noOrders = document.createElement("p");
       noOrders.textContent = "No orders yet.";
@@ -17,7 +23,6 @@ export class OrderView extends HTMLElement {
       return;
     }
 
-    const orderTableStyle = document.createElement("style");
     const orderTable = document.createElement("table");
     const orderTableBody = document.createElement("tbody");
     const tableHeaderSection = document.createElement("thead");
@@ -31,46 +36,6 @@ export class OrderView extends HTMLElement {
     customerNameHeader.textContent = "customer name";
     orderDateHeader.textContent = "order date";
     actionHeader.textContent = "action";
-    orderTableStyle.textContent = `
-        
-            .delete-button {
-            background-color: var(--ivory);
-            border: 2px solid #B42318;
-            color: #B42318 ;
-            border-radius: 999px;
-            padding: 6px 14px;
-            font-size: 14px;
-            cursor: pointer;
-            box-shadow: 0 3px 8px #00000020;
-        }
-        :host {
-                display: block;
-                width: 100%;
-            }
-
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-            th {
-                text-align: left;
-                padding: 4px 8px;
-            }
-            td {
-                padding: 4px 8px;
-            }
-          thead {
-                background-color: var(--truffle);
-                color: var(--ivory);
-            }
-
-            tbody tr:nth-child(odd) {
-                background-color: var(--ivory);
-            }
-
-            tbody tr:nth-child(even) {
-                background-color: var(--pearl);
-            }`;
 
     headerRow.appendChild(orderIdHeader);
     headerRow.appendChild(customerNameHeader);
@@ -81,7 +46,6 @@ export class OrderView extends HTMLElement {
     orderTable.appendChild(orderTableBody);
 
     this.shadow.appendChild(orderTable);
-    this.shadow.appendChild(orderTableStyle);
 
     //-----------------------------------------
     orders.forEach((order) => {

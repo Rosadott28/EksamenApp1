@@ -154,3 +154,156 @@ button:hover {
     padding: 12px 20px;
     border-radius: 8px;
 }
+
+/* ------------------------ table ------------------------ */
+:host(product-view) .edit-button,
+:host(product-view) .delete-button {
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #00000020;
+}
+
+:host(product-view) .edit-button {
+    background-color: var(--ivory);
+    border: 2px solid var(--powder);
+    color: var(--powder);
+}
+
+:host(product-view) .delete-button {
+    background-color: var(--ivory);
+    border: 2px solid #B42318;
+    color: #B42318;
+}
+
+:host(product-view) {
+    display: block;
+    width: 100%;
+}
+
+:host(product-view) table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+:host(product-view) th {
+    text-align: left;
+    padding: 4px 8px;
+}
+
+:host(product-view) td {
+    padding: 4px 8px;
+}
+
+:host(product-view) thead {
+    background-color: var(--truffle);
+    color: var(--ivory);
+}
+
+:host(product-view) tbody tr:nth-child(odd) {
+    background-color: var(--ivory);
+}
+
+:host(product-view) tbody tr:nth-child(even) {
+    background-color: var(--pearl);
+}
+
+/* ------------------------ form ------------------------ */
+:host(product-form) {
+    display: block;
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 32px;
+    background-color: var(--ivory);
+    color: var(--espresso);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+:host(product-form) h2 {
+    font-size: 24px;
+}
+
+:host(product-form) input:not([type="submit"]):not([type="file"]),
+:host(product-form) textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+:host(product-form) label {
+    display: inline-block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+:host(product-form) button[type="button"],
+:host(product-form) input[type="submit"] {
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+:host(product-form) button[type="button"] {
+    background-color: var(--ivory);
+    color: var(--espresso);
+    border: 2px solid var(--truffle);
+    margin-right: 8px;
+}
+
+:host(product-form) input[type="submit"] {
+    background-color: var(--powder);
+    color: var(--espresso);
+    border: 2px solid var(--powder);
+    font-weight: 600;
+}
+
+/* ------------------------ Admin Orders ------------------------ */
+:host(order-view) .delete-button {
+    background-color: var(--ivory);
+    border: 2px solid #B42318;
+    color: #B42318;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #00000020;
+}
+
+:host(order-view) {
+    display: block;
+    width: 100%;
+}
+
+:host(order-view) table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+:host(order-view) th {
+    text-align: left;
+    padding: 4px 8px;
+}
+
+:host(order-view) td {
+    padding: 4px 8px;
+}
+
+:host(order-view) thead {
+    background-color: var(--truffle);
+    color: var(--ivory);
+}
+
+:host(order-view) tbody tr:nth-child(odd) {
+    background-color: var(--ivory);
+}
+
+:host(order-view) tbody tr:nth-child(even) {
+    background-color: var(--pearl);
+}

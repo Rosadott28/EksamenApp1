@@ -3,7 +3,11 @@ export class RegistrationView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
 
-    const registrationStyle = document.createElement("style");
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "./user.css";
+    this.shadow.appendChild(styleLink);
+
     const heading = document.createElement("h2");
     const line = document.createElement("hr");
     const theForm = document.createElement("form");
@@ -25,63 +29,6 @@ export class RegistrationView extends HTMLElement {
     const profilePicture = document.createElement("input");
     const cancelRegistration = document.createElement("button");
     const submitButton = document.createElement("input");
-
-    registrationStyle.textContent = `
-            :host {
-                display: block;
-                max-width: 1200px;
-                width: calc(100% - 32px);
-                margin: 24px auto;
-                padding: 32px;
-                background-color: var(--ivory);
-                color: var(--espresso);
-                border-radius: 8px;
-                box-sizing: border-box;
-                font-size: 16px;
-            }
-
-            h2 {
-                font-size: 24px;
-            }
-
-            input:not([type="submit"]):not([type="file"]),
-            textarea {
-                width: 100%;
-                padding: 10px 12px;
-                font-size: 16px;
-                box-sizing: border-box;
-            }
-
-            label {
-                display: inline-block;
-                margin-top: 12px;
-                margin-bottom: 5px;
-                font-weight: 600;
-            }
-
-            button[type="button"],
-            input[type="submit"] {
-                border-radius: 999px;
-                padding: 10px 20px;
-                font-size: 16px;
-                cursor: pointer;
-                margin-top: 12px;
-            }
-
-            button[type="button"] {
-                background-color: var(--ivory);
-                color: var(--espresso);
-                border: 2px solid var(--truffle);
-                margin-right: 8px;
-            }
-
-            input[type="submit"] {
-                background-color: var(--powder);
-                color: var(--espresso);
-                border: 2px solid var(--powder);
-                font-weight: 600;
-            }
-        `;
 
     heading.textContent = "Create account";
     theForm.id = "theForm";
@@ -149,7 +96,6 @@ export class RegistrationView extends HTMLElement {
     submitButton.type = "submit";
     submitButton.value = "Create account";
 
-    this.shadow.appendChild(registrationStyle);
     this.shadow.appendChild(heading);
     this.shadow.appendChild(line);
     this.shadow.appendChild(theForm);

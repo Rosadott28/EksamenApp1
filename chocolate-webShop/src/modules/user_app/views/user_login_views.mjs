@@ -3,7 +3,11 @@ export class LoginView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
 
-    const loginStyle = document.createElement("style");
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "./user.css";
+    this.shadow.appendChild(styleLink);
+
     const loginform = document.createElement("form");
     const loginBox = document.createElement("div");
     const loginHeading = document.createElement("h2");
@@ -19,60 +23,6 @@ export class LoginView extends HTMLElement {
     loginButton.textContent = "Login";
     cancelButton.textContent = "Cancel";
     loginHeading.textContent = "Login";
-    loginStyle.textContent = ` 
-            #loginBox button {
-                background-color: #8EA7C1;
-                color: white;
-                padding: 14px 20px;
-                margin: 8px 0;
-                border: none;
-                cursor: pointer;
-                width: 100%;
-            }
-
-            #loginBox button:hover {
-                opacity: 0.8;
-            }
-
-           #loginForm {
-                width: 80%;
-                max-width: 500px;
-                margin: 100px auto;
-                padding: 16px;
-                box-sizing: border-box;
-            }
-
-            #loginBox {
-                padding: 50px;
-                background-color: var(--ivory);
-                border-radius: 12px;
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            #loginBox input {
-                height: 40px;
-                width: 100%;
-                font-size: 16px;
-                box-sizing: border-box;
-                color: var(--truffle);
-            }
-
-            #loginBox h2 {
-                font-size: 24px;
-                font-weight: bold;
-                text-align: center;
-                margin-bottom: 20px;
-                margin-top: 0;
-                color: var(--espresso);
-            }
-
-            #loginBox label {
-                font-size: 16px;
-                color: var(--espresso);
-                font-weight: bold;
-            }`;
 
     loginform.id = "loginForm";
     loginBox.id = "loginBox";
@@ -102,7 +52,6 @@ export class LoginView extends HTMLElement {
     loginBox.appendChild(cancelButton);
 
     this.shadow.appendChild(loginform);
-    this.shadow.appendChild(loginStyle);
 
     const loginForm = this.shadow.querySelector("#loginForm");
 

@@ -13,8 +13,12 @@ export class ProductView extends HTMLElement {
 
     this.shadow.replaceChildren();
 
+    const styleLink = document.createElement("link"); //plasseres her denne gangen fordi replacechildren fjerner css
+    styleLink.rel = "stylesheet";
+    styleLink.href = "./admin.css";
+    this.shadow.appendChild(styleLink);
+
     const addProductButton = document.createElement("button");
-    const productTableStyle = document.createElement("style");
     const productTable = document.createElement("table");
     const productTableBody = document.createElement("tbody");
     const tableHeaderSection = document.createElement("thead");
@@ -27,52 +31,6 @@ export class ProductView extends HTMLElement {
     productNameHeader.textContent = "Product name";
     priceNameHeader.textContent = "Price";
     actionNameHeader.textContent = "Action";
-    productTableStyle.textContent = `
-        .edit-button, .delete-button {
-            border-radius: 999px;
-            padding: 6px 14px;
-            font-size: 14px;
-            cursor: pointer;
-            box-shadow: 0 3px 8px #00000020;
-            }
-            .edit-button {
-            background-color: var(--ivory);
-            border: 2px solid var(--powder);
-            color: var(--powder);
-        } 
-            .delete-button {
-            background-color: var(--ivory);
-            border: 2px solid #B42318;
-            color: #B42318 ;
-        }
-        :host {
-                display: block;
-                width: 100%;
-            }
-
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-            th {
-                text-align: left;
-                padding: 4px 8px;
-            }
-            td {
-                padding: 4px 8px;
-            }
-          thead {
-                background-color: var(--truffle);
-                color: var(--ivory);
-            }
-
-            tbody tr:nth-child(odd) {
-                background-color: var(--ivory);
-            }
-
-            tbody tr:nth-child(even) {
-                background-color: var(--pearl);
-            }`;
 
     headerRow.appendChild(productNameHeader);
     headerRow.appendChild(priceNameHeader);
@@ -83,7 +41,6 @@ export class ProductView extends HTMLElement {
 
     this.shadow.appendChild(addProductButton);
     this.shadow.appendChild(productTable);
-    this.shadow.appendChild(productTableStyle);
 
     data.forEach((product) => {
       const productRow = document.createElement("tr");
@@ -140,60 +97,14 @@ export class ProductForm extends HTMLElement {
     this.formMode = "add";
 
     this.shadow = this.attachShadow({ mode: "open" });
-    const formStyle = document.createElement("style");
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "./admin.css";
+    this.shadow.appendChild(styleLink);
+
     const formHeading = document.createElement("h2");
     const line = document.createElement("hr");
     const productForm = document.createElement("form");
-
-    formStyle.textContent = `
-        :host {
-            display: block;
-            max-width: 800px;
-            margin: 24px auto;
-            padding: 32px;
-            background-color: var(--ivory);
-            color: var(--espresso);
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 16px;
-            h2 {
-                font-size: 24px;
-            }
-            input:not([type="submit"]):not([type="file"]),
-            textarea {
-                width: 100%;
-                padding: 10px 12px;
-                font-size: 16px;
-                box-sizing: border-box;
-            }
-            label {
-                display: inline-block;
-                margin-top: 12px;
-                margin-bottom: 5px;
-                font-weight: 600;
-            }
-            button[type="button"],
-            input[type="submit"] {
-                border-radius: 999px;
-                padding: 10px 20px;
-                font-size: 16px;
-                cursor: pointer;
-                margin-top: 12px;
-            }
-            button[type="button"] {
-                background-color: var(--ivory);
-                color: var(--espresso);
-                border: 2px solid var(--truffle);
-                margin-right: 8px;
-            }
-            input[type="submit"] {
-                background-color: var(--powder);
-                color: var(--espresso);
-                border: 2px solid var(--powder);
-                font-weight: 600;
-            }
-        }
-    `;
 
     formHeading.textContent = "Add product";
     productForm.id = "theForm";
@@ -311,7 +222,6 @@ export class ProductForm extends HTMLElement {
     productForm.appendChild(cancelButton);
     productForm.appendChild(submitButton);
 
-    this.shadow.appendChild(formStyle);
     this.shadow.appendChild(formHeading);
     this.shadow.appendChild(line);
     this.shadow.appendChild(productForm);
