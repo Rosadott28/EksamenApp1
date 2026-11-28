@@ -366,7 +366,15 @@ checkoutView.addEventListener("placeOrder", async (event) => {
       checkoutView.remove();
       orderConfirmationView.style.visibility = "visible";
 
-      history.replaceState({ view: "confirmation" }, "");
+      lastOrderId = result.record.id;
+
+      history.replaceState(
+        {
+          view: "confirmation",
+          orderId: lastOrderId,
+        },
+        "",
+      );
 
       isOrdering = false;
     } else {
@@ -383,6 +391,8 @@ checkoutView.addEventListener("placeOrder", async (event) => {
 
 //-----------------------------orderConfirmationView-----------------------------
 const orderConfirmationView = new OrderConfirmationView();
+
+let lastOrderId = null;
 
 //-----------------------------createUser-----------------------------
 const createUserButton = document.getElementById("createUserButton");
@@ -569,6 +579,9 @@ logoutButton.addEventListener("click", async () => {
   sessionStorage.removeItem("userToken");
   sessionStorage.removeItem("userThumb");
   sessionStorage.removeItem("userUsername");
+
+  lastOrderId = null; //hindrer at en tidligere ordrebekreftelse kan gjenåpnes gjennom nettleserhistorikken etter utlogging.
+
   userMenuButton.replaceChildren(defaultUserIcon);
   userMenu.hidden = true;
   loggedIn.hidden = true;
@@ -839,8 +852,12 @@ async function restoreCheckout() {
 }
 
 //-----------------------------------------
-async function restoreConfirmation() {
-  if (!orderConfirmationView.shadow.children.length) {
+async function restoreConfirmation(state) {
+  if (
+    lastOrderId === null ||
+    state.orderId !== lastOrderId ||
+    !orderConfirmationView.shadow.children.length
+  ) {
     await restoreHome();
     return;
   }
