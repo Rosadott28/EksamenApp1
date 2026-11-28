@@ -253,6 +253,12 @@ export class CheckoutView extends HTMLElement {
         'input[name="shippingMethod"]:checked',
       );
 
+      // Kontrollerer valgt fraktmetode
+      if (!selectedShipping) {
+        alert("Please select a shipping method.");
+        return;
+      }
+
       const shippingId = Number(selectedShipping.value);
 
       this.dispatchEvent(

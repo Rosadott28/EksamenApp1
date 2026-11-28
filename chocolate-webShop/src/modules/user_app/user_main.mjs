@@ -189,6 +189,11 @@ cartView.addEventListener("checkoutClick", async () => {
 
   shippingMethods = await getShippingMethods();
 
+  if (!Array.isArray(shippingMethods) || shippingMethods.length === 0) { // Kontrollerer tilgjengelige fraktmetoder
+    showMessage("No shipping methods available. Please try again later.");
+    return;
+  }
+
   checkoutView.refresh(shippingMethods, cart);
 
   await prepareView(checkoutView);
