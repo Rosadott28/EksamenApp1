@@ -249,7 +249,9 @@ cartView.addEventListener("checkoutClick", async () => {
     return;
   }
 
-  checkoutView.refresh(shippingMethods, cart);
+  const customer = await getCheckoutCustomer();
+
+  checkoutView.refresh(shippingMethods, cart, customer);
 
   await prepareView(checkoutView);
 
@@ -319,6 +321,26 @@ const checkoutView = new CheckoutView();
 let isOrdering = false;
 
 let shippingMethods = [];
+
+//-----------------------------------------
+//Hvis kunden er innlogget, hente kundeinfo i checkout
+async function getCheckoutCustomer() {
+  if (!sessionStorage.getItem("userToken")) {
+    return null;
+  }
+
+  const users = await getUsers();
+  const user = users.find(
+    (item) => item.username === sessionStorage.getItem("userUsername"),
+  );
+
+  if (!user) {
+    showMessage("Could not load user information.");
+    return null;
+  }
+
+  return user;
+}
 
 // Mottar kundeinformasjonen når kunden trykker Place order
 checkoutView.addEventListener("placeOrder", async (event) => {
@@ -846,7 +868,9 @@ async function restoreCheckout() {
     return;
   }
 
-  checkoutView.refresh(shippingMethods, cart);
+  const customer = await getCheckoutCustomer();
+
+  checkoutView.refresh(shippingMethods, cart, customer);
 
   await displayView(checkoutView);
 }

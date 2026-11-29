@@ -51,7 +51,7 @@ export class CheckoutView extends HTMLElement {
     nameInput.id = "customerName";
     nameInput.name = "customerName";
     nameInput.required = true;
-    nameInput.value = customer?.fullname ?? "";
+    nameInput.value = customer?.full_name ?? "";
 
     form.appendChild(nameLabel);
     form.appendChild(nameInput);
