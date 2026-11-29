@@ -776,6 +776,12 @@ commentsView.addEventListener("backClick", () => {
 const registrationView = new RegistrationView();
 
 registrationView.addEventListener("registeruser", async function (evt) {
+  const image = evt.userForm.get("img_file");
+  if (image && image.size > 1024 * 1024) {
+    showMessage("Profile picture must be smaller than 1 MB.");
+    return;
+  }
+
   const result = await registerUser(evt.userForm);
   if (result) {
     registrationView.resetForm();

@@ -54,6 +54,12 @@ function navigateTo(viewName) {
 
 //-------------------productForm----------------------
 prodForm.addEventListener("addproduct", async function (evt) {
+  const image = evt.productForm.get("img_file");
+ if (image && image.size > 1000000) {
+  showMessage("Product image must be smaller than 1 MB.");
+  return;
+}
+
   const result = await addProduct(evt.productForm);
   if (result) {
     prodForm.resetForm();
@@ -64,6 +70,12 @@ prodForm.addEventListener("addproduct", async function (evt) {
 });
 
 prodForm.addEventListener("updateproduct", async function (evt) {
+  const image = evt.productForm.get("img_file");
+  if (image && image.size > 1000000) {
+  showMessage("Product image must be smaller than 1 MB.");
+  return;
+}
+
   const result = await updateProduct(evt.productForm);
   if (result) {
     showMessage("Product updated successfully!");
