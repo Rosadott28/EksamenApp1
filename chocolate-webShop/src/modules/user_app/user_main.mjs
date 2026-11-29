@@ -690,6 +690,21 @@ productDetailView.addEventListener("buyProduct", (event) => {
   showMessage("Added to shopping cart!");
 });
 
+//-----------------------------------------
+async function updateReviewDisplay(productId) {
+  if (productDetailView.currentProductId === productId) {
+    //kontrollerer at vi har riktig produkt-ID
+    productDetailView.resetReviewForm();
+  }
+
+  const updatedProduct = await getProductById(productId);
+
+  if (updatedProduct && productDetailView.currentProductId === productId) {
+    // Sikrer oppdatering av riktig produkt
+    productDetailView.updateProductRating(updatedProduct);
+  }
+}
+
 productDetailView.addEventListener("submitReview", async (event) => {
   if (isSubmittingReview) {
     return;
@@ -710,20 +725,7 @@ productDetailView.addEventListener("submitReview", async (event) => {
       return;
     }
 
-    if (productDetailView.currentProductId === event.detail.product_id) {
-      //kontrollerer at vi har riktig produkt-ID
-      productDetailView.resetReviewForm();
-    }
-
-    const updatedProduct = await getProductById(event.detail.product_id);
-
-    if (
-      updatedProduct &&
-      productDetailView.currentProductId === event.detail.product_id
-    ) {
-      // Sikrer oppdatering av riktig produkt
-      productDetailView.updateProductRating(updatedProduct);
-    }
+    await updateReviewDisplay(event.detail.product_id);
 
     showMessage("Review submitted successfully!");
   } finally {
