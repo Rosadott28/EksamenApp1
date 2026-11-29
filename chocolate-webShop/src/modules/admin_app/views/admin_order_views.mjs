@@ -46,25 +46,25 @@ export class OrderView extends HTMLElement {
   }
 
   //-----------------------------------------
-createOrderRow(order) {
-   const orderRow = document.createElement("tr");
-      const orderIdCell = document.createElement("td");
-      const orderCustomerCell = document.createElement("td");
-      const orderDateCell = document.createElement("td");
+  createOrderRow(order) {
+    const orderRow = document.createElement("tr");
+    const orderIdCell = document.createElement("td");
+    const orderCustomerCell = document.createElement("td");
+    const orderDateCell = document.createElement("td");
 
-      orderIdCell.textContent = order.id;
-      orderCustomerCell.textContent = order.customer_name;
-      orderDateCell.textContent = new Date(order.date).toLocaleDateString(
-        "nb-NO",
-      ); //lesbar tid, kun dato fordi api ikke tar med tid
+    orderIdCell.textContent = order.id;
+    orderCustomerCell.textContent = order.customer_name;
+    orderDateCell.textContent = new Date(order.date).toLocaleDateString(
+      "nb-NO",
+    ); //lesbar tid, kun dato fordi api ikke tar med tid
 
-      orderRow.appendChild(orderIdCell);
-      orderRow.appendChild(orderCustomerCell);
-      orderRow.appendChild(orderDateCell);
-      orderRow.appendChild(this.createActionCell(order));
+    orderRow.appendChild(orderIdCell);
+    orderRow.appendChild(orderCustomerCell);
+    orderRow.appendChild(orderDateCell);
+    orderRow.appendChild(this.createActionCell(order));
 
-      return orderRow;
-}
+    return orderRow;
+  }
 
   //-----------------------------------------
   refresh(orders) {

@@ -262,12 +262,10 @@ export class ProductForm extends HTMLElement {
     productForm.appendChild(cancelButton);
     productForm.appendChild(submitButton);
 
-    this.shadow
-      .querySelector("#cancelAddProduct")
-      .addEventListener("click", (evt) => {
-        theForm.reset();
-        this.dispatchEvent(new CustomEvent("canceladdproduct"));
-      });
+    cancelButton.addEventListener("click", (evt) => {
+      productForm.reset();
+      this.dispatchEvent(new CustomEvent("canceladdproduct"));
+    });
   }
 
   //-----------------------------------------
