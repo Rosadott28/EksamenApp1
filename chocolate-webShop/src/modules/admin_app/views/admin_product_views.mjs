@@ -71,6 +71,21 @@ export class ProductView extends HTMLElement {
   }
 
   //-----------------------------------------
+  createAddProductButton() {
+    const addProductButton = document.createElement("button");
+    addProductButton.textContent = "Add product";
+
+    addProductButton.addEventListener("click", (evt) => {
+      const addProdEvent = new CustomEvent("showaddproduct", {
+        composed: true,
+        bubbles: true,
+      });
+      this.shadow.dispatchEvent(addProdEvent);
+    });
+    return addProductButton;
+  }
+
+  //-----------------------------------------
   refresh(data) {
     if (!data) {
       return;
@@ -83,28 +98,17 @@ export class ProductView extends HTMLElement {
     styleLink.href = "./admin.css";
     this.shadow.appendChild(styleLink);
 
-    const addProductButton = document.createElement("button");
     const productTable = document.createElement("table");
     const productTableBody = document.createElement("tbody");
-
-    addProductButton.textContent = "Add product";
 
     productTable.appendChild(this.createTableHeader());
     productTable.appendChild(productTableBody);
 
-    this.shadow.appendChild(addProductButton);
+    this.shadow.appendChild(this.createAddProductButton());
     this.shadow.appendChild(productTable);
 
     data.forEach((product) => {
       productTableBody.appendChild(this.createProductRow(product)); //henter produkt radene
-    });
-
-    addProductButton.addEventListener("click", (evt) => {
-      const addProdEvent = new CustomEvent("showaddproduct", {
-        composed: true,
-        bubbles: true,
-      });
-      this.shadow.dispatchEvent(addProdEvent);
     });
   }
 }
@@ -143,8 +147,6 @@ export class ProductForm extends HTMLElement {
     const stockInput = document.createElement("input");
     const imageLabel = document.createElement("label");
     const imageInput = document.createElement("input");
-    const cancelButton = document.createElement("button");
-    const submitButton = document.createElement("input");
 
     nameLabel.htmlFor = "productName";
     nameLabel.textContent = "Product name";
@@ -196,13 +198,6 @@ export class ProductForm extends HTMLElement {
     imageInput.type = "file";
     imageInput.accept = ".png, .jpg, .jpeg";
 
-    cancelButton.type = "button";
-    cancelButton.id = "cancelAddProduct";
-    cancelButton.textContent = "Cancel";
-
-    submitButton.type = "submit";
-    submitButton.value = "Add product";
-
     productForm.appendChild(nameLabel);
     productForm.appendChild(document.createElement("br"));
     productForm.appendChild(nameInput);
@@ -238,9 +233,7 @@ export class ProductForm extends HTMLElement {
     productForm.appendChild(imageInput);
     productForm.appendChild(document.createElement("br"));
 
-    productForm.appendChild(document.createElement("hr"));
-    productForm.appendChild(cancelButton);
-    productForm.appendChild(submitButton);
+    this.createFormButtons(productForm);
 
     this.shadow.appendChild(formHeading);
     this.shadow.appendChild(line);
@@ -248,32 +241,54 @@ export class ProductForm extends HTMLElement {
 
     const theForm = this.shadow.querySelector("#theForm");
 
+    theForm.addEventListener("submit", (evt) => {
+      this.handleFormSubmit(evt, theForm);
+    });
+  }
+
+  //-----------------------------------------
+  createFormButtons(productForm) {
+    const cancelButton = document.createElement("button");
+    const submitButton = document.createElement("input");
+
+    cancelButton.type = "button";
+    cancelButton.id = "cancelAddProduct";
+    cancelButton.textContent = "Cancel";
+
+    submitButton.type = "submit";
+    submitButton.value = "Add product";
+
+    productForm.appendChild(document.createElement("hr"));
+    productForm.appendChild(cancelButton);
+    productForm.appendChild(submitButton);
+
     this.shadow
       .querySelector("#cancelAddProduct")
       .addEventListener("click", (evt) => {
         theForm.reset();
         this.dispatchEvent(new CustomEvent("canceladdproduct"));
       });
+  }
 
-    theForm.addEventListener("submit", (evt) => {
-      evt.preventDefault();
+  //-----------------------------------------
+  handleFormSubmit(evt, theForm) {
+    evt.preventDefault();
 
-      const formData = new FormData(theForm);
+    const formData = new FormData(theForm);
 
-      if (this.formMode === "edit") {
-        formData.append("id", this.selectedProduct.id);
-        const updateProduct = new CustomEvent("updateproduct");
-        updateProduct.productForm = formData;
-        this.dispatchEvent(updateProduct);
-      } else {
-        const addProdEvent = new CustomEvent("addproduct", {
-          composed: true,
-          bubbles: true,
-        });
-        addProdEvent.productForm = formData;
-        this.dispatchEvent(addProdEvent);
-      }
-    });
+    if (this.formMode === "edit") {
+      formData.append("id", this.selectedProduct.id);
+      const updateProduct = new CustomEvent("updateproduct");
+      updateProduct.productForm = formData;
+      this.dispatchEvent(updateProduct);
+    } else {
+      const addProdEvent = new CustomEvent("addproduct", {
+        composed: true,
+        bubbles: true,
+      });
+      addProdEvent.productForm = formData;
+      this.dispatchEvent(addProdEvent);
+    }
   }
 
   //-----------------------------------------
