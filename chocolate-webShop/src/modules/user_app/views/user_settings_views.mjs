@@ -156,6 +156,7 @@ export class UserSettingsView extends HTMLElement {
     this.shadow.querySelector("#country").value = user.country;
 
     this.shadow.querySelector('input[type="submit"]').value = "Save changes";
+    // Endrer teksten på send-knappen til "Save changes" når brukeren redigerer informasjonen sin.
   }
 }
 customElements.define("user-settings-view", UserSettingsView);

@@ -41,7 +41,7 @@ export class CheckoutView extends HTMLElement {
     heading.textContent = "Customer information";
     form.appendChild(heading);
 
-    //---Navn---
+    //---Name---
     const nameLabel = document.createElement("label");
     nameLabel.textContent = "Full name: *";
     nameLabel.htmlFor = "customerName";
@@ -56,7 +56,7 @@ export class CheckoutView extends HTMLElement {
     form.appendChild(nameLabel);
     form.appendChild(nameInput);
 
-    //---E-post---
+    //---E-mail---
     const emailLabel = document.createElement("label");
     emailLabel.textContent = "Email: *";
     emailLabel.htmlFor = "customerEmail";
@@ -71,7 +71,7 @@ export class CheckoutView extends HTMLElement {
     form.appendChild(emailLabel);
     form.appendChild(emailInput);
 
-    //---telefon nummer---
+    //---phone number---
     const phoneLabel = document.createElement("label");
     phoneLabel.textContent = "Phone: ";
     phoneLabel.htmlFor = "customerPhone";
@@ -84,7 +84,7 @@ export class CheckoutView extends HTMLElement {
     form.appendChild(phoneLabel);
     form.appendChild(phoneInput);
 
-    //---Adresse---
+    //---Adress---
     const streetLabel = document.createElement("label");
     streetLabel.textContent = "Street: *";
     streetLabel.htmlFor = "customerStreet";
@@ -94,12 +94,12 @@ export class CheckoutView extends HTMLElement {
     streetInput.id = "customerStreet";
     streetInput.name = "customerStreet";
     streetInput.required = true;
-    streetInput.value = customer?.street ?? "";
+    streetInput.value = customer?.street ?? ""; //Hvis verdien er null eller undefined, brukes "" i stedet + ferdigutfyller brukerinfo hvis logget inn.
 
     form.appendChild(streetLabel);
     form.appendChild(streetInput);
 
-    //---Postnummer---
+    //---ZIP code---
     const zipLabel = document.createElement("label");
     zipLabel.textContent = "Zip code: *";
     zipLabel.htmlFor = "customerZip";
@@ -114,7 +114,7 @@ export class CheckoutView extends HTMLElement {
     form.appendChild(zipLabel);
     form.appendChild(zipInput);
 
-    //---By---
+    //---city---
     const cityLabel = document.createElement("label");
     cityLabel.textContent = "City: *";
     cityLabel.htmlFor = "customerCity";
@@ -129,7 +129,7 @@ export class CheckoutView extends HTMLElement {
     form.appendChild(cityLabel);
     form.appendChild(cityInput);
 
-    //---Land---
+    //---country---
     const countryLabel = document.createElement("label");
     countryLabel.textContent = "Country: *";
     countryLabel.htmlFor = "customerCountry";
@@ -144,7 +144,7 @@ export class CheckoutView extends HTMLElement {
     form.appendChild(countryLabel);
     form.appendChild(countryInput);
 
-    //--- * information ---
+    //--- info ---
     const requiredText = document.createElement("p");
     requiredText.textContent = "* Required fields";
     form.appendChild(requiredText);
@@ -177,7 +177,7 @@ export class CheckoutView extends HTMLElement {
 
       // Oppdaterer fraktprisen og totalsummen når kunden velger en annen fraktmetode
       radio.addEventListener("change", () => {
-        const shippingText = this.shadow.querySelector(".shipping-price"); //querySelector til å finne HTML-elementer vi allerede har opprettet
+        const shippingText = this.shadow.querySelector(".shipping-price");
         const grandTotal = this.shadow.querySelector(".order-total");
 
         const productTotal = Number(
@@ -213,7 +213,6 @@ export class CheckoutView extends HTMLElement {
     section.appendChild(heading);
 
     const productTotal = cart.reduce((sum, product) => {
-      //reduce() beregner summen av alle produktene, inkl antall.
       return sum + product.price * product.quantity;
     }, 0);
 
@@ -223,7 +222,7 @@ export class CheckoutView extends HTMLElement {
     totalText.textContent = "Products total: " + productTotal + " kr";
     section.appendChild(totalText);
 
-    const shippingPrice = Number(shippingMethods[0]?.price ?? 0);
+    const shippingPrice = Number(shippingMethods[0]?.price ?? 0); // Henter prisen på første fraktmetode som et tall, eller 0 hvis den mangler.
 
     const shippingText = document.createElement("p");
     shippingText.classList.add("shipping-price");
@@ -243,8 +242,7 @@ export class CheckoutView extends HTMLElement {
     const button = document.createElement("button");
     button.textContent = "Place order";
     button.classList.add("place-order-button");
-
-    // Sjekker at alle obligatoriske felt er riktig utfylt
+    lt;
     button.addEventListener("click", () => {
       const form = this.shadow.querySelector(".checkout-form");
 
@@ -252,15 +250,21 @@ export class CheckoutView extends HTMLElement {
         return;
       }
 
-      // Henter kundeinformasjonen fra skjemaet
       const formData = new FormData(form);
       const customerData = Object.fromEntries(formData);
 
-      const selectedShipping = this.shadow.querySelector(
-        'input[name="shippingMethod"]:checked',
+      const shippingOptions = this.shadow.querySelectorAll(
+        'input[name="shippingMethod"]',
       );
 
-      // Kontrollerer valgt fraktmetode
+      let selectedShipping = null;
+
+      shippingOptions.forEach((option) => {
+        if (option.checked) {
+          selectedShipping = option;
+        }
+      });
+
       if (!selectedShipping) {
         alert("Please select a shipping method.");
         return;

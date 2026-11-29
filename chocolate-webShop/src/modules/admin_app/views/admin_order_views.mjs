@@ -55,8 +55,8 @@ export class OrderView extends HTMLElement {
     orderIdCell.textContent = order.id;
     orderCustomerCell.textContent = order.customer_name;
     orderDateCell.textContent = new Date(order.date).toLocaleDateString(
-      "nb-NO",
-    ); //lesbar tid, kun dato fordi api ikke tar med tid
+      "en-GB",
+    ); // Viser datoen i et lesbart format, uten klokkeslett siden API-et ikke oppgir tid.
 
     orderRow.appendChild(orderIdCell);
     orderRow.appendChild(orderCustomerCell);
@@ -70,7 +70,7 @@ export class OrderView extends HTMLElement {
   refresh(orders) {
     if (!orders) {
       return;
-    } //if an error is catched in api_service
+    } // Hvis det oppstår en feil i api_service, returneres funksjonen.
 
     this.shadow.replaceChildren();
 

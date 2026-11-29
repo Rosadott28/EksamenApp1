@@ -10,24 +10,23 @@ function createMemberLabel() {
 
 //----------------------------- HomeView-----------------------------
 export class HomeView extends HTMLElement {
-  //-----------------------------------------
   constructor() {
     super();
-    this.shadow = this.attachShadow({ mode: "open" }); // Oppretter Shadow DOM
+    this.shadow = this.attachShadow({ mode: "open" });
   }
+
   //-----------------------------------------
   refresh(data) {
-    // Viser kategorilisten
     if (!data) {
       return;
-    } //if an error is catched in api_service
+    }
 
     this.shadow.replaceChildren(); //Tryggere enn innerHTML. Fjerner tidligere innhold
 
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
     styleLink.href = "./user.css";
-    this.shadow.appendChild(styleLink); //legger CSS-koblingen inn i Shadow DOM.
+    this.shadow.appendChild(styleLink);
 
     const searchField = this.createSearchField();
     this.shadow.appendChild(searchField);
@@ -37,7 +36,6 @@ export class HomeView extends HTMLElement {
     heading.textContent = "Categories";
     this.shadow.appendChild(heading);
 
-    // Samler kategorikortene for responsivt grid
     const categoryContainer = document.createElement("div");
     categoryContainer.classList.add("category-container");
 
@@ -55,9 +53,8 @@ export class HomeView extends HTMLElement {
 
   //-----------------------------------------
   createCategory(category) {
-    // Oppretter HTML for én kategori
     const div = document.createElement("div");
-    div.classList.add("category-card"); // CSS-klasse for kategorikort
+    div.classList.add("category-card");
 
     const heading = document.createElement("h2");
     heading.textContent = category.catName;
@@ -72,7 +69,6 @@ export class HomeView extends HTMLElement {
 
   //-----------------------------------------
   handleCategoryClick(category) {
-    // Håndterer klikk på en kategori og sender event med valgt kategori
     const catEvt = new CustomEvent("categorySelect", {
       composed: true,
       bubbles: true,
@@ -83,18 +79,17 @@ export class HomeView extends HTMLElement {
 
   //-----------------------------------------
   createSearchField() {
-    // Oppretter søkefeltet med input og knapp
     const searchContainer = document.createElement("div");
-    searchContainer.classList.add("search-container"); // CSS-klasse for søkeområdet
+    searchContainer.classList.add("search-container");
 
     const searchInput = document.createElement("input");
-    searchInput.classList.add("search-input"); // CSS-klasse for søkefeltet
+    searchInput.classList.add("search-input");
     searchInput.type = "text";
     searchInput.placeholder = "Search for chocolate...";
-    searchInput.setAttribute("aria-label", "Search for products"); //gir søkefeltet et navn som blant annet skjermlesere kan lese opp for personer med synsnedsettelser
+    searchInput.setAttribute("aria-label", "Search for products"); //for personer med eks synsnedsettelser
 
     const searchButton = document.createElement("button");
-    searchButton.classList.add("search-button"); // CSS-klasse for søkeknappen
+    searchButton.classList.add("search-button");
     searchButton.textContent = "Search";
 
     searchButton.addEventListener("click", () => {
@@ -127,14 +122,13 @@ export class HomeView extends HTMLElement {
 
 //----------------------------- ProductListView ----------------------------
 export class ProductListView extends HTMLElement {
-  //-----------------------------------------
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
+
   //-----------------------------------------
   refresh(data, title) {
-    // Viser produktlisten
     if (!data) {
       return;
     }
@@ -146,7 +140,7 @@ export class ProductListView extends HTMLElement {
     styleLink.href = "./user.css";
     this.shadow.appendChild(styleLink);
 
-    const headerRow = document.createElement("div"); // Oppretter en rad for overskrift og tilbakeknapp, i en beholder
+    const headerRow = document.createElement("div");
     headerRow.classList.add("list-header");
 
     const backButton = this.createBackButton();
@@ -160,7 +154,6 @@ export class ProductListView extends HTMLElement {
     this.shadow.appendChild(headerRow);
 
     if (data.length === 0) {
-      //undersøker om det er null produkter.
       const message = document.createElement("p");
       message.textContent = "Your search did not match any products";
       message.classList.add("no-results");
@@ -196,7 +189,7 @@ export class ProductListView extends HTMLElement {
   createProductImage(product) {
     const productImage = document.createElement("img");
     productImage.src = getProductThumbUrl(product);
-    productImage.alt = product.name; // Setter alt-tekst for tilgjengelighet
+    productImage.alt = product.name; // for tilgjengelighet
 
     return productImage;
   }
@@ -264,12 +257,11 @@ export class ProductDetailView extends HTMLElement {
 
   //-----------------------------------------
   refresh(data) {
-    // Viser produktdetaljer
     if (!data) {
       return;
     }
 
-    this.currentProductId = data.id; //vet hvilket produkt som er lastet inn i produktdetaljvisningen
+    this.currentProductId = data.id;
     this.shadow.replaceChildren();
 
     const styleLink = document.createElement("link");
@@ -305,7 +297,6 @@ export class ProductDetailView extends HTMLElement {
 
   //-----------------------------------------
   createImageContainer(data) {
-    //bildet og rabattmerket
     const imageContainer = document.createElement("div");
     imageContainer.classList.add("detail-image-container");
 
@@ -323,7 +314,6 @@ export class ProductDetailView extends HTMLElement {
 
   //-----------------------------------------
   createProductImage(data) {
-    //lager bildet.
     const productImage = document.createElement("img");
     productImage.src = getProductImageUrl(data);
     productImage.alt = data.name;
@@ -412,14 +402,14 @@ export class ProductDetailView extends HTMLElement {
     }
 
     const fullStars = Math.floor(data.rating);
-    const halfStar = data.rating - fullStars >= 0.5; //Blir true hvis minst 0,5 stjerner igjen
+    const halfStar = data.rating - fullStars >= 0.5; //Blir true hvis oppfylt
 
     const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
 
     rating.textContent =
       "★".repeat(fullStars) +
       (halfStar ? "⯪" : "") +
-      "☆".repeat(emptyStars) + //fyller opp resten til totalt fem stjerner
+      "☆".repeat(emptyStars) +
       " " +
       Number(data.rating).toFixed(1) +
       " (" +
@@ -527,7 +517,7 @@ export class ProductDetailView extends HTMLElement {
     commentInput.name = "comment_text";
     commentInput.placeholder = "Write your review here...";
     commentInput.rows = 4;
-    commentInput.required = true; //hindrer innsending uten kommentar
+    commentInput.required = true;
     commentInput.setAttribute("aria-label", "Write a review");
 
     return commentInput;
@@ -593,7 +583,7 @@ export class ProductDetailView extends HTMLElement {
 }
 //------------------------ END OF PRODUCT DETAIL VIEW --------------------------
 
-customElements.define("home-view", HomeView); // Registrerer en Web Component i nettleseren
+customElements.define("home-view", HomeView);
 
 customElements.define("product-list-view", ProductListView);
 

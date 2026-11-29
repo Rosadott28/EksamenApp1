@@ -1,5 +1,3 @@
-import { showMessage } from "../../msg_handler.mjs";
-
 export class UserForumView extends HTMLElement {
   constructor() {
     super();
@@ -56,9 +54,13 @@ export class UserForumView extends HTMLElement {
     this.shadow.appendChild(messageContainer);
 
     newPostButton.addEventListener("click", (evt) => {
-      theForm.hidden = !theForm.hidden;
-      newPostButton.textContent = theForm.hidden ? "New Post" : "Cancel";
-
+      if (theForm.hidden) {
+        theForm.hidden = false;
+        newPostButton.textContent = "Cancel";
+      } else {
+        theForm.hidden = true;
+        newPostButton.textContent = "New Post";
+      }
     });
 
     theForm.addEventListener("submit", (evt) => {
@@ -73,8 +75,10 @@ export class UserForumView extends HTMLElement {
   }
   //-----------------------------------------
   refresh(messages, myMessages, users) {
-    this.messageContainer.replaceChildren(); //slik at nettsiden kun viser mld en gang
-    this.threadCards = new Map();
+    this.messageContainer.replaceChildren(); //tømmer forumvisningen før den oppdateres, slik at innlegg ikke vises flere ganger.
+    this.threadCards = new Map(); 
+    //oppretter en tom samling der lagres hvert hovedinnlegg med tråd-ID, bruk eks get(15)
+
     if (messages.length === 0) {
       const noMessages = document.createElement("p");
       noMessages.textContent = "No messages yet. Be the first to post!";
@@ -82,14 +86,16 @@ export class UserForumView extends HTMLElement {
       return;
     }
 
-    const orderedMessages = messages.slice().reverse();
+    const orderedMessages = messages.slice().reverse(); // Lager en kopi av meldingslisten og snur rekkefølgen.
 
+    // Går gjennom meldingene og lager ett hovedinnlegg per tråd
     orderedMessages.forEach((message) => {
       if (!this.threadCards.has(message.thread)) {
         this.renderMessage(message, myMessages, users);
       }
     });
 
+  // Går gjennom meldingene igjen og plasserer svar under riktig hovedinnlegg
     orderedMessages.forEach((reply) => {
       const thread = this.threadCards.get(reply.thread);
 
@@ -125,7 +131,7 @@ export class UserForumView extends HTMLElement {
 
     if (isOwnMessage) {
       messageCard.appendChild(deleteButton);
-      this.setUpDeleteButton(deleteButton, message); //hente kode utenifra
+      this.setUpDeleteButton(deleteButton, message);  // Kaller en egen metode som legger til klikkhendelsen for sletting.
     }
 
     this.messageContainer.prepend(messageCard); //prepend passer på at visningen er i rekkefølge

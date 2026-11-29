@@ -11,7 +11,7 @@ export class CommentsView extends HTMLElement {
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
     styleLink.href = "./user.css";
-    styleLink.onload = () => {
+    styleLink.onload = () => { // onload = En hendelse som skjer når CSS-filen er ferdig lastet
       this.style.visibility = "visible";
     };
     this.shadow.appendChild(styleLink);

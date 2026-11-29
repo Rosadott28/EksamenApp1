@@ -49,7 +49,6 @@ import { UserForumView } from "./views/user_forum_views.mjs";
 const cart = JSON.parse(localStorage.getItem("shoppingCart")) || []; // Henter lagret handlekurv, eller oppretter en tom hvis ingen er lagret
 
 function addToCart(product) {
-  // Legger produktet i handlekurven, eller øker antallet hvis det finnes fra før
   const existingProduct = cart.find((item) => item.id === product.id);
 
   if (existingProduct) {
@@ -96,7 +95,6 @@ function removeAllViews() {
 
 //-----------------------------------------
 async function displayView(view) {
-  // Klargjør og viser valgt visning
   removeAllViews();
   await prepareView(view);
   view.style.visibility = "visible";
@@ -104,19 +102,18 @@ async function displayView(view) {
 
 //-----------------------------------------
 async function restoreHome() {
-  // Gjenoppretter hjem ved navigasjonsfeil
   history.replaceState({ view: "home" }, "");
   await showHome(false);
 }
 //------------------------------homeView-----------------------------
-const homeView = new HomeView(); // Oppretter en instans av HomeView
+const homeView = new HomeView();
 
-const categories = await getCategories(); // Henter kategorier fra API og venter på respons
+const categories = await getCategories();
 
 homeView.refresh(categories);
 document.body.appendChild(homeView);
 
-history.replaceState({ view: "home" }, ""); // Registrerer hjemmesiden i nettleserhistorikken
+history.replaceState({ view: "home" }, "");
 
 homeView.addEventListener("categorySelect", async (event) => {
   const products = await getProductsByCategory(event.categoryData.id);
@@ -128,7 +125,6 @@ homeView.addEventListener("categorySelect", async (event) => {
   homeView.remove();
   productListView.style.visibility = "visible";
 
-  // Registrerer valgt kategori
   history.pushState(
     {
       view: "category",
@@ -148,7 +144,6 @@ homeView.addEventListener("productSearch", async (event) => {
   homeView.remove();
   productListView.style.visibility = "visible";
 
-  // Registrerer søkeresultater i historikken
   history.pushState(
     {
       view: "search",
@@ -165,7 +160,6 @@ const homeButton = document.getElementById("homeButton");
 async function showHome(addToHistory = true) {
   await prepareView(homeView);
 
-  // Fjerner andre visninger
   productListView.remove();
   productDetailView.remove();
   cartView.remove();
@@ -208,13 +202,11 @@ const defaultUserIcon = userMenuButton.querySelector("img");
 function showUserThumb() {
   const thumb = sessionStorage.getItem("userThumb");
 
-  if (!thumb) return; //hvis det ikke finnes en fil opplastet
+  if (!thumb) return;
 
   const img = document.createElement("img");
   img.src = getUserThumbUrl(thumb);
-  img.alt = "Profile picture"; //viktig universell utforming
-  img.style.borderRadius = "50%"; // ny kode fordi tidligere css er for knapp
-  img.style.objectFit = "cover";
+  img.alt = "Profile picture";
 
   userMenuButton.replaceChildren(img);
 }
@@ -228,13 +220,12 @@ userMenuButton.addEventListener("click", () => {
     loggedOut.hidden = false;
     loggedIn.hidden = true;
   }
-  userMenu.hidden = !userMenu.hidden; //gjør det motsatte av hva den er på, derfor åpnes og lukkes menyen når du trykker
+  userMenu.hidden = !userMenu.hidden; //gjør det motsatte av hva den er på,åpnes lukkes
 });
 
 //--------------------------------cartView--------------------------------
 const cartView = new CartView();
 
-// Åpner checkout
 cartView.addEventListener("checkoutClick", async () => {
   if (cart.length === 0) {
     showMessage("Your shopping cart is empty.");
@@ -244,7 +235,7 @@ cartView.addEventListener("checkoutClick", async () => {
   shippingMethods = await getShippingMethods();
 
   if (!Array.isArray(shippingMethods) || shippingMethods.length === 0) {
-    // Kontrollerer tilgjengelige fraktmetoder
+    //Sjekker at API-et har returnert en liste med tilgjengelige fraktmetoder.
     showMessage("No shipping methods available. Please try again later.");
     return;
   }
@@ -258,11 +249,9 @@ cartView.addEventListener("checkoutClick", async () => {
   cartView.remove();
   checkoutView.style.visibility = "visible";
 
-  // Registrerer checkout i historikken
   history.pushState({ view: "checkout" }, "");
 });
 
-// Oppdaterer antallet i handlekurven og beregner prisene på nytt
 cartView.addEventListener("quantityChange", (event) => {
   const product = cart.find((item) => item.id === event.detail.id);
 
@@ -273,7 +262,6 @@ cartView.addEventListener("quantityChange", (event) => {
   }
 });
 
-// Fjerner valgt produkt fra handlekurven og oppdaterer visningen
 cartView.addEventListener("deleteCartProduct", (event) => {
   const index = cart.findIndex((item) => item.id === event.detail);
 
@@ -284,7 +272,6 @@ cartView.addEventListener("deleteCartProduct", (event) => {
   }
 });
 
-// Tømmer hele handlekurven og oppdaterer visningen
 cartView.addEventListener("emptyCart", () => {
   cart.length = 0;
 
@@ -293,7 +280,6 @@ cartView.addEventListener("emptyCart", () => {
   cartView.refresh(cart);
 });
 
-// Åpner handlekurven
 cartButton.addEventListener("click", async () => {
   cartView.refresh(cart);
 
@@ -348,7 +334,6 @@ function createOrderData(event) {
   const shippingId = event.detail.shippingId;
 
   const order = {
-    //Samler bestillingsinformasjonen
     customer_name: customerData.customerName,
     email: customerData.customerEmail,
     phone: customerData.customerPhone,
@@ -357,7 +342,7 @@ function createOrderData(event) {
     city: customerData.customerCity,
     country: customerData.customerCountry,
     shipping_id: shippingId,
-    content: JSON.stringify(cart), // Gjør produktene i handlekurven om til JSON-tekst for API-et
+    content: JSON.stringify(cart), // Gjør om til JSON-tekst for API-et, så det kan gjenbrukes
   };
 
   return order;
@@ -365,7 +350,7 @@ function createOrderData(event) {
 
 //-----------------------------------------
 async function showOrderConfirmation(result) {
-  cart.length = 0; // Tømmer handlekurven etter vellykket bestilling
+  cart.length = 0;
   localStorage.setItem("shoppingCart", JSON.stringify(cart));
   cartView.refresh(cart);
   orderConfirmationView.refresh(result.record, shippingMethods);
@@ -393,7 +378,6 @@ async function handlePlaceOrder(event) {
     return;
   }
 
-  // Hindrer tomme bestillinger
   if (cart.length === 0) {
     showMessage("Your shopping cart is empty.");
     return;
@@ -477,8 +461,8 @@ editUserButton.addEventListener("click", async () => {
 userSettingsView.addEventListener("updateuser", async function (evt) {
   const image = evt.userForm.get("img_file");
 
-  if (image && image.size > 1024 * 1024) {
-    showMessage("Profile picture must be smaller than 1 MB.");
+  if (image && image.size > 1000000) {
+    showMessage("Product image must be smaller than 1 MB.");
     return;
   }
   const result = await updateUser(evt.userForm);
@@ -666,7 +650,6 @@ productListView.addEventListener("backClick", () => {
   history.back();
 });
 
-// Henter valgt produkt
 productListView.addEventListener("productSelect", async (event) => {
   const product = await getProductById(event.productData.id);
 
@@ -681,7 +664,6 @@ productListView.addEventListener("productSelect", async (event) => {
   productListView.remove();
   productDetailView.style.visibility = "visible";
 
-  // Registrerer valgt produkt
   history.pushState(
     {
       view: "product",
@@ -704,14 +686,12 @@ productDetailView.addEventListener("buyProduct", (event) => {
 //-----------------------------------------
 async function updateReviewDisplay(productId) {
   if (productDetailView.currentProductId === productId) {
-    //kontrollerer at vi har riktig produkt-ID
     productDetailView.resetReviewForm();
   }
 
   const updatedProduct = await getProductById(productId);
 
   if (updatedProduct && productDetailView.currentProductId === productId) {
-    // Sikrer oppdatering av riktig produkt
     productDetailView.updateProductRating(updatedProduct);
   }
 }
@@ -802,7 +782,7 @@ loginView.addEventListener("loginuser", async function (evt) {
   const result = await userLogin(evt.username, evt.password);
 
   if (result?.logindata?.token) {
-    // ?. betyr omtrent «fortsett bare hvis verdien finnes». optional chaining
+    //fortsett kun hvis bruker finnes/info er riktig
 
     sessionStorage.setItem("userToken", result.logindata.token);
     sessionStorage.setItem("userThumb", result.logindata.thumb);
@@ -851,7 +831,6 @@ async function restoreSearch(state) {
 
 //-----------------------------------------
 async function restoreProduct(state) {
-  // Gjenoppretter valgt produkt
   const product = await getProductById(state.productId);
 
   if (!product) {
@@ -866,7 +845,6 @@ async function restoreProduct(state) {
 
 //-----------------------------------------
 async function restoreCart() {
-  // Gjenoppretter handlekurven
   cartView.refresh(cart);
 
   await displayView(cartView);
@@ -980,7 +958,7 @@ async function restoreForum() {
   document.body.appendChild(userForumView);
 }
 
-// Popstate, Håndterer nettleserens tilbake- og fremknapper
+// Håndterer nettleserens tilbake- og fremknapper
 window.addEventListener("popstate", async (event) => {
   const state = event.state;
 
@@ -1007,8 +985,3 @@ window.addEventListener("popstate", async (event) => {
     await views[state.view](state);
   }
 });
-
-//-----------------------------Testbrukere-----------------------------
-//testMedBilde@Bilde.com - bilde
-//testbruker1@gmail.com - 12345678
-//testing@test.no - test

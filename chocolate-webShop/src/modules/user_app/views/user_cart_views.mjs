@@ -51,9 +51,6 @@ export class CartView extends HTMLElement {
 
     this.createProductInfo(product, row);
 
-    const quantityCell = this.createQuantityCell(product);
-    row.insertBefore(quantityCell, row.children[2]);
-
     const shippingCell = this.createShippingCell(product);
     row.appendChild(shippingCell);
 
@@ -77,6 +74,9 @@ export class CartView extends HTMLElement {
     const priceCell = document.createElement("div");
     priceCell.textContent = "Unit price: " + product.price + " kr";
     row.appendChild(priceCell);
+
+    const quantityCell = this.createQuantityCell(product);
+    row.appendChild(quantityCell);
 
     const totalCell = document.createElement("div");
     totalCell.textContent =
@@ -116,7 +116,6 @@ export class CartView extends HTMLElement {
 
     const quantityLabel = document.createElement("label");
     quantityLabel.textContent = "Quantity: ";
-    // Kobler Quantity-etiketten til riktig antallsfelt for bedre tilgjengelighet
     quantityInput.id = "quantity-" + product.id;
     quantityLabel.htmlFor = quantityInput.id;
 
@@ -157,12 +156,10 @@ export class CartView extends HTMLElement {
     deleteButton.textContent = "Delete";
     deleteButton.classList.add("delete-button");
 
-    // Sender produkt-ID til hovedmodulen når brukeren vil slette et produkt
     deleteButton.addEventListener("click", () => {
       const deleteEvent = new CustomEvent("deleteCartProduct", {
         detail: product.id,
       });
-
       this.dispatchEvent(deleteEvent);
     });
 
@@ -188,7 +185,6 @@ export class CartView extends HTMLElement {
     button.textContent = "Proceed to checkout";
     button.classList.add("checkout-button");
 
-    // Sender beskjed til hovedmodulen når brukeren vil gå til checkout
     button.addEventListener("click", () => {
       this.dispatchEvent(new CustomEvent("checkoutClick"));
     });
@@ -200,7 +196,7 @@ export class CartView extends HTMLElement {
   createCartTotal(data) {
     const total = data.reduce((sum, product) => {
       return sum + product.price * product.quantity;
-    }, 0);
+    }, 0); // reduce() går gjennom alle produktene og legger sammen pris ganger antall for å finne totalprisen.
 
     const totalText = document.createElement("p");
     totalText.classList.add("cart-total");

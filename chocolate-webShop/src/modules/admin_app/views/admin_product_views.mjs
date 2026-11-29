@@ -20,7 +20,8 @@ export class ProductView extends HTMLElement {
     headerRow.appendChild(priceNameHeader);
     headerRow.appendChild(actionNameHeader);
     tableHeaderSection.appendChild(headerRow);
-    return tableHeaderSection; //nødvendig for at refresh skal få tilbake tabelloverskriften
+
+    return tableHeaderSection; // Sender tabelloverskriften tilbake til refresh, som legger den til i tabellen.
   }
 
   //---------------------------------------
@@ -89,7 +90,7 @@ export class ProductView extends HTMLElement {
   refresh(data) {
     if (!data) {
       return;
-    } //if an error is catched in api_service
+    }
 
     this.shadow.replaceChildren();
 
@@ -118,7 +119,7 @@ export class ProductForm extends HTMLElement {
   constructor() {
     super();
 
-    this.formMode = "add";
+    this.formMode = "add"; // Brukes for å skille mellom å legge til og redigere et produkt
 
     this.shadow = this.attachShadow({ mode: "open" });
     const styleLink = document.createElement("link");
@@ -293,6 +294,7 @@ export class ProductForm extends HTMLElement {
   prepareEdit(product) {
     this.formMode = "edit";
     this.selectedProduct = product;
+
     const editFormHeading = this.shadow.querySelector("h2");
     editFormHeading.textContent = "Edit product - " + product.name;
     this.shadow.querySelector("#productName").value = product.name;

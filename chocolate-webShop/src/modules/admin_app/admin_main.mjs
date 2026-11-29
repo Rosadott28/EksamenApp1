@@ -99,7 +99,7 @@ btnLogin.addEventListener("click", async function (evt) {
     sessionStorage.setItem("adminToken", loginData.logindata.token);
     adminNav.hidden = false;
     adminLoginForm.hidden = true;
-    btnProducts.click(); // Navigate to products view after successful login
+    btnProducts.click(); // Går til produktoversikten etter vellykket innlogging.
   } else {
     showMessage("Could not log in. Please try again.");
   }

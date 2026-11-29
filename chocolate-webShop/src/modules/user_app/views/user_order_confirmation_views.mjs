@@ -48,7 +48,7 @@ export class OrderConfirmationView extends HTMLElement {
     const orderNumber = document.createElement("p");
     orderNumber.textContent =
       "Order number: " +
-      (order.ordernumber ?? order.orderNumber ?? "Not available"); //order.orderNumber henter ordrenummeret fra API-responsen
+      (order.ordernumber ?? order.orderNumber ?? "Not available"); //order.orderNumber henter fra API
 
     return orderNumber;
   }

@@ -21,7 +21,6 @@ export async function getCategories() {
   try {
     const dataFromServer = await sendRequest(url);
 
-    // convert from server-data to app model-data
     const model = new CategoryArrayModel(dataFromServer);
     return model.data;
   } catch (error) {
@@ -48,7 +47,7 @@ export async function addOrder(order) {
   const url = `https://sukkergris.onrender.com/webshop/orders?key=${groupkey}`;
 
   const cfg = {
-    method: "POST", //sender bestillingen til serveren
+    method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
@@ -71,7 +70,6 @@ export async function getAllProducts() {
   try {
     const dataFromServer = await sendRequest(url);
 
-    // convert from server-data to app model-data
     const model = new ProductArrayModel(dataFromServer);
     return model.data;
   } catch (error) {
@@ -118,7 +116,7 @@ export async function getUsers() {
 
 //--------------------------------------------------------
 export async function getMessages() {
-  const url = `https://sukkergris.onrender.com/msgboard/messages?key=${groupkey}&all=true`; //henter alle,, uten hadde hentet bare egne
+  const url = `https://sukkergris.onrender.com/msgboard/messages?key=${groupkey}&all=true`; //henter alle msg
   const cfg = {
     method: "GET",
     headers: {
@@ -184,7 +182,6 @@ export async function getProductsByCategory(catId) {
   try {
     const dataFromServer = await sendRequest(url, cfg);
 
-    // convert from server-data to app model-data
     const model = new ProductArrayModel(dataFromServer);
     return model.data;
   } catch (error) {
@@ -257,7 +254,6 @@ export async function getProductById(id) {
   try {
     const dataFromServer = await sendRequest(url, cfg);
 
-    //convert from server API-data to app model-data
     const model = new ProductModel(dataFromServer[0]);
     return model.data;
   } catch (error) {
@@ -272,7 +268,7 @@ export async function addProduct(product) {
 
   const cfg = {
     method: "POST",
-    body: product, //NB! product as formdata,
+    body: product,
     headers: {
       Authorization: sessionStorage.getItem("adminToken"),
     },
@@ -311,7 +307,7 @@ export async function updateProduct(product) {
 
   const cfg = {
     method: "PUT",
-    body: product, //NB! product as formdata,
+    body: product,
     headers: {
       Authorization: sessionStorage.getItem("adminToken"),
     },
@@ -410,7 +406,6 @@ export async function getProductsBySearch(searchWord) {
   try {
     const dataFromServer = await sendRequest(url, cfg);
 
-    // convert from server-data to app model-data
     const model = new ProductArrayModel(dataFromServer);
     return model.data;
   } catch (error) {
@@ -421,7 +416,7 @@ export async function getProductsBySearch(searchWord) {
 
 //---------------------------------------------------------
 export function getProductThumbUrl(product) {
-  // Not async because it only builds a URL, without fetching data.
+  // Trenger ikke async fordi funksjonen bare lager en URL uten å hente data.
   let imageKey = groupkey;
   if (product.static === true) {
     imageKey = "GFTPOE21";
@@ -432,7 +427,6 @@ export function getProductThumbUrl(product) {
 
 //---------------------------------------------------------
 export function getProductImageUrl(product) {
-  // Not async because it only builds a URL, without fetching data.
   let imageKey = groupkey;
   if (product.static === true) {
     imageKey = "GFTPOE21";

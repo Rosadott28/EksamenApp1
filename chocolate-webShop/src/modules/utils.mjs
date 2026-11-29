@@ -2,7 +2,7 @@
 //---------------------------------------
 export async function sendRequest(url, cfg) {
   cfg = cfg || {}; //if no cfg, create one
-  cfg.signal = AbortSignal.timeout(5000); //5 seconds before timeout
+  cfg.signal = AbortSignal.timeout(5000); 
 
   try {
     const response = await fetch(url, cfg);
@@ -12,9 +12,9 @@ export async function sendRequest(url, cfg) {
       throw new Error(data.msg);
     }
 
-    return Promise.resolve(data); //forward the resolved promise
+    return Promise.resolve(data); 
   } catch (error) {
-    return Promise.reject(error); //forward the rejected promise
+    return Promise.reject(error); 
   }
 }
 
@@ -22,7 +22,7 @@ export async function sendRequest(url, cfg) {
 export function createBasicAuthString(username, password) {
   let combinedStr = username + ":" + password;
   let b64Str = btoa(combinedStr);
-  return "basic " + b64Str; //return the basic auth. string
+  return "basic " + b64Str; 
 }
 
 //---------------------------------------
