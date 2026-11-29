@@ -49,25 +49,24 @@ export class CartView extends HTMLElement {
     const row = document.createElement("div");
     row.classList.add("cart-product-card");
 
-    const values = [
-      product.name,
-      "Product ID: " + product.id,
-      "Unit price: " + product.price + " kr",
-      "Product total: " + product.price * product.quantity + " kr",
-    ];
+    const nameCell = document.createElement("div");
+    nameCell.textContent = product.name;
+    nameCell.classList.add("cart-product-name");
+    row.appendChild(nameCell);
 
-    values.forEach((value, index) => {
-      const cell = document.createElement("div");
-      cell.textContent = value;
+    const idCell = document.createElement("div");
+    idCell.textContent = "Product ID: " + product.id;
+    row.appendChild(idCell);
 
-      if (index === 0) {
-        cell.classList.add("cart-product-name");
-      } else if (index === 3) {
-        cell.classList.add("cart-product-total");
-      }
+    const priceCell = document.createElement("div");
+    priceCell.textContent = "Unit price: " + product.price + " kr";
+    row.appendChild(priceCell);
 
-      row.appendChild(cell);
-    });
+    const totalCell = document.createElement("div");
+    totalCell.textContent =
+      "Product total: " + product.price * product.quantity + " kr";
+    totalCell.classList.add("cart-product-total");
+    row.appendChild(totalCell);
 
     const quantityInput = document.createElement("input");
     quantityInput.type = "number";
