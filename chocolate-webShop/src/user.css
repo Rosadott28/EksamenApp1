@@ -783,9 +783,33 @@ user-forum-view {
 :host(user-forum-view) form[hidden] {
   display: none;
 }
+:host(user-forum-view) > form:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 550px;
+    margin: 12px 0 24px;
+}
 
-:host(user-forum-view) form input,
-:host(user-forum-view) form textarea {
+:host(user-forum-view) > form > input,
+:host(user-forum-view) > form > textarea {
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+:host(user-forum-view) .message-card form input {
+    width: 100%;
+    max-width: 550px;
+    padding: 10px 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: var(--ivory);
+    color: var(--espresso);
+    border: 1px solid var(--truffle);
+    border-radius: var(--radius);
 }
 
 :host(user-forum-view) form textarea {
@@ -869,6 +893,35 @@ user-forum-view {
   cursor: pointer;
   color: var(--espresso);
   font-size: 24px;
+}
+
+/* ------------------------ Forum Buttons ------------------------ */
+:host(user-forum-view) > button,
+:host(user-forum-view) > form > button[type="submit"] {
+    background-color: var(--powder);
+    color: var(--espresso);
+    border-color: var(--truffle);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+:host(user-forum-view) > button {
+    background-color: var(--ivory);
+    color: var(--espresso);
+    border: 1px solid var(--truffle);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+:host(user-forum-view) > form > button[type="submit"] {
+    background-color: var(--powder);
+    color: var(--espresso);
+    border: 1px solid var(--truffle);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
 /* ------------------------ Login ------------------------ */

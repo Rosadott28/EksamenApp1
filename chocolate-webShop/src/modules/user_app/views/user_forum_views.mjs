@@ -19,6 +19,8 @@ export class UserForumView extends HTMLElement {
     newPostButton.type = "button";
     this.shadow.appendChild(newPostButton);
 
+    this.newPostButton = newPostButton;
+
     const messageContainer = document.createElement("div");
     this.messageContainer = messageContainer;
 
@@ -55,6 +57,8 @@ export class UserForumView extends HTMLElement {
 
     newPostButton.addEventListener("click", (evt) => {
       theForm.hidden = !theForm.hidden;
+      newPostButton.textContent = theForm.hidden ? "New Post" : "Cancel";
+
     });
 
     theForm.addEventListener("submit", (evt) => {
@@ -285,6 +289,7 @@ export class UserForumView extends HTMLElement {
   resetForm() {
     this.shadow.querySelector("form").reset();
     this.shadow.querySelector("form").hidden = true;
+    this.newPostButton.textContent = "New Post";
   }
 }
 customElements.define("user-forum-view", UserForumView);

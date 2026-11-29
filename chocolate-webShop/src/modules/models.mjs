@@ -34,10 +34,10 @@ export class ProductArrayModel {
   constructor(dataFromServer) {
     this.data = [];
 
-    for (let dataObj of dataFromServer) {
+    dataFromServer.forEach((dataObj) => {
       const obj = this.convertObj(dataObj);
       this.data.push(obj);
-    }
+    });
   }
 
   //---------------------------------------
@@ -62,10 +62,10 @@ export class CategoryArrayModel {
   constructor(dataFromServer) {
     this.data = [];
 
-    for (let dataObj of dataFromServer) {
+    dataFromServer.forEach((dataObj) => {
       const obj = this.convertObj(dataObj);
       this.data.push(obj);
-    }
+    });
   }
 
   //---------------------------------------
