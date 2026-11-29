@@ -99,8 +99,6 @@ export class UserForumView extends HTMLElement {
   renderMessage(message, myMessages, users) {
     const messageCard = document.createElement("div");
     const deleteButton = document.createElement("button");
-    const replyForm = document.createElement("form");
-    const replyInput = document.createElement("input");
 
     deleteButton.classList.add("delete-button");
     messageCard.classList.add("message-card");
@@ -108,10 +106,6 @@ export class UserForumView extends HTMLElement {
     deleteButton.textContent = "Delete";
 
     const author = users.find((user) => user.id === message.user_id);
-
-    replyInput.type = "text";
-    replyInput.placeholder = "Reply...";
-    replyInput.required = true;
 
     const isOwnMessage = myMessages.some(
       (myMessage) => myMessage.id === message.id,
@@ -124,19 +118,33 @@ export class UserForumView extends HTMLElement {
       messageCard.appendChild(this.createUserRating(author));
     }
 
-    replyForm.appendChild(replyInput);
-    messageCard.appendChild(replyForm);
+    messageCard.appendChild(this.createReplyForm(message));
 
     if (isOwnMessage) {
       messageCard.appendChild(deleteButton);
       this.setUpDeleteButton(deleteButton, message); //hente kode utenifra
     }
-    this.setupReplyForm(replyForm, replyInput, message);
+
     this.messageContainer.prepend(messageCard); //prepend passer på at visningen er i rekkefølge
     this.threadCards.set(message.thread, {
       rootId: message.id,
       messageCard: messageCard,
     });
+  }
+
+  //-----------------------------------------
+  createReplyForm(message) {
+    const replyForm = document.createElement("form");
+    const replyInput = document.createElement("input");
+
+    replyInput.type = "text";
+    replyInput.placeholder = "Reply...";
+    replyInput.required = true;
+
+    replyForm.appendChild(replyInput);
+    this.setupReplyForm(replyForm, replyInput, message);
+
+    return replyForm;
   }
 
   //-----------------------------------------
