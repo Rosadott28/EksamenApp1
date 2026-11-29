@@ -49,6 +49,22 @@ export class CartView extends HTMLElement {
     const row = document.createElement("div");
     row.classList.add("cart-product-card");
 
+    this.createProductInfo(product, row);
+
+    const quantityCell = this.createQuantityCell(product);
+    row.insertBefore(quantityCell, row.children[2]);
+
+    const shippingCell = this.createShippingCell(product);
+    row.appendChild(shippingCell);
+
+    const deleteCell = this.createDeleteCell(product);
+    row.appendChild(deleteCell);
+
+    return row;
+  }
+
+  //-----------------------------------------
+  createProductInfo(product, row) {
     const nameCell = document.createElement("div");
     nameCell.textContent = product.name;
     nameCell.classList.add("cart-product-name");
@@ -67,7 +83,10 @@ export class CartView extends HTMLElement {
       "Product total: " + product.price * product.quantity + " kr";
     totalCell.classList.add("cart-product-total");
     row.appendChild(totalCell);
+  }
 
+  //-----------------------------------------
+  createQuantityCell(product) {
     const quantityInput = document.createElement("input");
     quantityInput.type = "number";
     quantityInput.classList.add("quantity-input");
@@ -105,8 +124,11 @@ export class CartView extends HTMLElement {
 
     quantityCell.appendChild(quantityInput);
 
-    row.insertBefore(quantityCell, row.children[2]);
+    return quantityCell;
+  }
 
+  //-----------------------------------------
+  createShippingCell(product) {
     const shippingCell = document.createElement("div");
 
     if (product.stock === 0 && product.expectedShipped) {
@@ -114,17 +136,19 @@ export class CartView extends HTMLElement {
       shippingCell.textContent = date.toLocaleDateString("en-GB");
     }
 
-    row.appendChild(shippingCell);
+    return shippingCell;
+  }
 
+  //-----------------------------------------
+  createDeleteCell(product) {
     const deleteCell = document.createElement("div");
     deleteCell.classList.add("cart-delete-cell");
 
     const deleteButton = this.createDeleteButton(product);
 
     deleteCell.appendChild(deleteButton);
-    row.appendChild(deleteCell);
 
-    return row;
+    return deleteCell;
   }
 
   //-----------------------------------------
