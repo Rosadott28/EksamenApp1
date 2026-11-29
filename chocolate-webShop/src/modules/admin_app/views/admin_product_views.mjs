@@ -4,6 +4,71 @@ export class ProductView extends HTMLElement {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
   }
+  //---------------------------------------
+  createTableHeader() {
+    const tableHeaderSection = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const productNameHeader = document.createElement("th");
+    const priceNameHeader = document.createElement("th");
+    const actionNameHeader = document.createElement("th");
+
+    productNameHeader.textContent = "Product name";
+    priceNameHeader.textContent = "Price";
+    actionNameHeader.textContent = "Action";
+
+    headerRow.appendChild(productNameHeader);
+    headerRow.appendChild(priceNameHeader);
+    headerRow.appendChild(actionNameHeader);
+    tableHeaderSection.appendChild(headerRow);
+    return tableHeaderSection; //nødvendig for at refresh skal få tilbake tabelloverskriften
+  }
+
+  //---------------------------------------
+  createActionCell(product) {
+    const productActionCell = document.createElement("td");
+    const editButton = document.createElement("button");
+    const deleteButton = document.createElement("button");
+
+    editButton.classList.add("edit-button");
+    deleteButton.classList.add("delete-button");
+
+    editButton.textContent = "Edit";
+    deleteButton.textContent = "Delete";
+
+    productActionCell.appendChild(editButton);
+    productActionCell.appendChild(deleteButton);
+
+    editButton.addEventListener("click", (evt) => {
+      const editProduct = new CustomEvent("editproduct", {
+        detail: product,
+      });
+      this.dispatchEvent(editProduct);
+    });
+
+    deleteButton.addEventListener("click", (evt) => {
+      const deleteProduct = new CustomEvent("deleteproduct", {
+        detail: product,
+      });
+      this.dispatchEvent(deleteProduct);
+    });
+    return productActionCell;
+  }
+
+  //-----------------------------------------
+  createProductRow(product) {
+    const productRow = document.createElement("tr");
+    const productNameCell = document.createElement("td");
+    const productPriceCell = document.createElement("td");
+
+    productNameCell.textContent = product.name;
+    productPriceCell.textContent = "kr " + product.price + ",-";
+
+    productRow.appendChild(productNameCell);
+    productRow.appendChild(productPriceCell);
+    productRow.appendChild(this.createActionCell(product)); //henter delete og edit
+
+    return productRow;
+  }
 
   //-----------------------------------------
   refresh(data) {
@@ -13,7 +78,7 @@ export class ProductView extends HTMLElement {
 
     this.shadow.replaceChildren();
 
-    const styleLink = document.createElement("link"); //plasseres her denne gangen fordi replacechildren fjerner css
+    const styleLink = document.createElement("link"); //plasseres her fordi replacechildren fjerner css
     styleLink.rel = "stylesheet";
     styleLink.href = "./admin.css";
     this.shadow.appendChild(styleLink);
@@ -21,64 +86,19 @@ export class ProductView extends HTMLElement {
     const addProductButton = document.createElement("button");
     const productTable = document.createElement("table");
     const productTableBody = document.createElement("tbody");
-    const tableHeaderSection = document.createElement("thead");
-    const headerRow = document.createElement("tr");
-    const productNameHeader = document.createElement("th");
-    const priceNameHeader = document.createElement("th");
-    const actionNameHeader = document.createElement("th");
 
     addProductButton.textContent = "Add product";
-    productNameHeader.textContent = "Product name";
-    priceNameHeader.textContent = "Price";
-    actionNameHeader.textContent = "Action";
 
-    headerRow.appendChild(productNameHeader);
-    headerRow.appendChild(priceNameHeader);
-    headerRow.appendChild(actionNameHeader);
-    tableHeaderSection.appendChild(headerRow);
-    productTable.appendChild(tableHeaderSection);
+    productTable.appendChild(this.createTableHeader());
     productTable.appendChild(productTableBody);
 
     this.shadow.appendChild(addProductButton);
     this.shadow.appendChild(productTable);
 
     data.forEach((product) => {
-      const productRow = document.createElement("tr");
-      const productNameCell = document.createElement("td");
-      const productPriceCell = document.createElement("td");
-      const productActionCell = document.createElement("td");
-      const editButton = document.createElement("button");
-      const deleteButton = document.createElement("button");
-
-      editButton.classList.add("edit-button");
-      deleteButton.classList.add("delete-button");
-
-      productNameCell.textContent = product.name;
-      productPriceCell.textContent = "kr " + product.price + ",-";
-      editButton.textContent = "Edit";
-      deleteButton.textContent = "Delete";
-
-      productTableBody.appendChild(productRow);
-      productRow.appendChild(productNameCell);
-      productRow.appendChild(productPriceCell);
-      productRow.appendChild(productActionCell);
-      productActionCell.appendChild(editButton);
-      productActionCell.appendChild(deleteButton);
-
-      editButton.addEventListener("click", (evt) => {
-        const editProduct = new CustomEvent("editproduct", {
-          detail: product,
-        });
-        this.dispatchEvent(editProduct);
-      });
-
-      deleteButton.addEventListener("click", (evt) => {
-        const deleteProduct = new CustomEvent("deleteproduct", {
-          detail: product,
-        });
-        this.dispatchEvent(deleteProduct);
-      });
+      productTableBody.appendChild(this.createProductRow(product)); //henter produkt radene
     });
+
     addProductButton.addEventListener("click", (evt) => {
       const addProdEvent = new CustomEvent("showaddproduct", {
         composed: true,

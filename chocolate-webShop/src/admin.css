@@ -71,8 +71,9 @@ h3 {
     }
 }
 
-/* Set a style for all buttons */
-button {
+
+#adminLoginForm button,
+#adminNav button {
     background-color: #8EA7C1;
     color: white;
     padding: 14px 20px;
@@ -82,7 +83,8 @@ button {
     width: 100%;
 }
 
-button:hover {
+#adminLoginForm button:hover,
+#adminNav button:hover {
     opacity: 0.8;
 }
 
