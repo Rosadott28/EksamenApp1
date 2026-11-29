@@ -49,26 +49,44 @@ export class CartView extends HTMLElement {
     const row = document.createElement("div");
     row.classList.add("cart-product-card");
 
-    const values = [
-      product.name,
-      "Product ID: " + product.id,
-      "Unit price: " + product.price + " kr",
-      "Product total: " + product.price * product.quantity + " kr",
-    ];
+    this.createProductInfo(product, row);
 
-    values.forEach((value, index) => {
-      const cell = document.createElement("div");
-      cell.textContent = value;
+    const quantityCell = this.createQuantityCell(product);
+    row.insertBefore(quantityCell, row.children[2]);
 
-      if (index === 0) {
-        cell.classList.add("cart-product-name");
-      } else if (index === 3) {
-        cell.classList.add("cart-product-total");
-      }
+    const shippingCell = this.createShippingCell(product);
+    row.appendChild(shippingCell);
 
-      row.appendChild(cell);
-    });
+    const deleteCell = this.createDeleteCell(product);
+    row.appendChild(deleteCell);
 
+    return row;
+  }
+
+  //-----------------------------------------
+  createProductInfo(product, row) {
+    const nameCell = document.createElement("div");
+    nameCell.textContent = product.name;
+    nameCell.classList.add("cart-product-name");
+    row.appendChild(nameCell);
+
+    const idCell = document.createElement("div");
+    idCell.textContent = "Product ID: " + product.id;
+    row.appendChild(idCell);
+
+    const priceCell = document.createElement("div");
+    priceCell.textContent = "Unit price: " + product.price + " kr";
+    row.appendChild(priceCell);
+
+    const totalCell = document.createElement("div");
+    totalCell.textContent =
+      "Product total: " + product.price * product.quantity + " kr";
+    totalCell.classList.add("cart-product-total");
+    row.appendChild(totalCell);
+  }
+
+  //-----------------------------------------
+  createQuantityCell(product) {
     const quantityInput = document.createElement("input");
     quantityInput.type = "number";
     quantityInput.classList.add("quantity-input");
@@ -106,8 +124,11 @@ export class CartView extends HTMLElement {
 
     quantityCell.appendChild(quantityInput);
 
-    row.insertBefore(quantityCell, row.children[2]);
+    return quantityCell;
+  }
 
+  //-----------------------------------------
+  createShippingCell(product) {
     const shippingCell = document.createElement("div");
 
     if (product.stock === 0 && product.expectedShipped) {
@@ -115,17 +136,19 @@ export class CartView extends HTMLElement {
       shippingCell.textContent = date.toLocaleDateString("en-GB");
     }
 
-    row.appendChild(shippingCell);
+    return shippingCell;
+  }
 
+  //-----------------------------------------
+  createDeleteCell(product) {
     const deleteCell = document.createElement("div");
     deleteCell.classList.add("cart-delete-cell");
 
     const deleteButton = this.createDeleteButton(product);
 
     deleteCell.appendChild(deleteButton);
-    row.appendChild(deleteCell);
 
-    return row;
+    return deleteCell;
   }
 
   //-----------------------------------------
