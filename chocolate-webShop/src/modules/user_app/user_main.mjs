@@ -342,21 +342,8 @@ async function getCheckoutCustomer() {
   return user;
 }
 
-// Mottar kundeinformasjonen når kunden trykker Place order
-checkoutView.addEventListener("placeOrder", async (event) => {
-  if (isOrdering) {
-    // Hindrer flere bestillinger mens én behandles
-    return;
-  }
-
-  // Hindrer tomme bestillinger
-  if (cart.length === 0) {
-    showMessage("Your shopping cart is empty.");
-    return;
-  }
-
-  isOrdering = true;
-
+//-----------------------------------------
+function createOrderData(event) {
   const customerData = event.detail.customerData;
   const shippingId = event.detail.shippingId;
 
@@ -373,43 +360,67 @@ checkoutView.addEventListener("placeOrder", async (event) => {
     content: JSON.stringify(cart), // Gjør produktene i handlekurven om til JSON-tekst for API-et
   };
 
+  return order;
+}
+
+//-----------------------------------------
+async function showOrderConfirmation(result) {
+  cart.length = 0; // Tømmer handlekurven etter vellykket bestilling
+  localStorage.setItem("shoppingCart", JSON.stringify(cart));
+  cartView.refresh(cart);
+  orderConfirmationView.refresh(result.record, shippingMethods);
+
+  await prepareView(orderConfirmationView);
+
+  checkoutView.remove();
+  orderConfirmationView.style.visibility = "visible";
+
+  lastOrderId = result.record.id;
+
+  history.replaceState(
+    {
+      view: "confirmation",
+      orderId: lastOrderId,
+    },
+    "",
+  );
+}
+
+//-----------------------------------------
+async function handlePlaceOrder(event) {
+  if (isOrdering) {
+    // Hindrer flere bestillinger mens én behandles
+    return;
+  }
+
+  // Hindrer tomme bestillinger
+  if (cart.length === 0) {
+    showMessage("Your shopping cart is empty.");
+    return;
+  }
+
+  isOrdering = true;
+
   try {
+    const order = createOrderData(event);
     const result = await addOrder(order);
 
     if (result) {
       console.log("Order created:", result);
-      cart.length = 0; // Tømmer handlekurven etter vellykket bestilling
-      localStorage.setItem("shoppingCart", JSON.stringify(cart));
-      cartView.refresh(cart);
-      orderConfirmationView.refresh(result.record, shippingMethods);
-
-      await prepareView(orderConfirmationView);
-
-      checkoutView.remove();
-      orderConfirmationView.style.visibility = "visible";
-
-      lastOrderId = result.record.id;
-
-      history.replaceState(
-        {
-          view: "confirmation",
-          orderId: lastOrderId,
-        },
-        "",
-      );
-
-      isOrdering = false;
+      await showOrderConfirmation(result);
     } else {
-      isOrdering = false;
       alert("Could not place your order. Please try again.");
       console.log("Could not create order.");
     }
   } catch (error) {
-    isOrdering = false;
     alert("Could not place your order. Please try again.");
     console.error("Order error:", error);
+  } finally {
+    isOrdering = false;
   }
-});
+}
+
+checkoutView.addEventListener("placeOrder", handlePlaceOrder);
 
 //-----------------------------orderConfirmationView-----------------------------
 const orderConfirmationView = new OrderConfirmationView();
@@ -992,3 +1003,4 @@ window.addEventListener("popstate", async (event) => {
 //-----------------------------Testbrukere-----------------------------
 //testMedBilde@Bilde.com - bilde
 //testbruker1@gmail.com - 12345678
+//testing@test.no - test
