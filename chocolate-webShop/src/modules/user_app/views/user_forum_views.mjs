@@ -106,7 +106,6 @@ export class UserForumView extends HTMLElement {
     deleteButton.textContent = "Delete";
 
     const author = users.find((user) => user.id === message.user_id);
-
     const isOwnMessage = myMessages.some(
       (myMessage) => myMessage.id === message.id,
     );
