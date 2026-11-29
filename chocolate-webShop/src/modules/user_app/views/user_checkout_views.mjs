@@ -4,7 +4,8 @@ export class CheckoutView extends HTMLElement {
     this.shadow = this.attachShadow({ mode: "open" });
   }
   //-----------------------------------------
-  refresh(shippingMethods, cart) {
+  refresh(shippingMethods, cart, customer = null) {
+    //null gjør at checkout også kan gjøres av gjest
     this.shadow.replaceChildren();
 
     const styleLink = document.createElement("link");
@@ -18,7 +19,7 @@ export class CheckoutView extends HTMLElement {
 
     this.shadow.appendChild(heading);
 
-    const customerForm = this.createCustomerForm();
+    const customerForm = this.createCustomerForm(customer);
     this.shadow.appendChild(customerForm);
 
     const shippingSection = this.createShippingSection(shippingMethods);
@@ -32,7 +33,7 @@ export class CheckoutView extends HTMLElement {
   }
 
   //-----------------------------------------
-  createCustomerForm() {
+  createCustomerForm(customer) {
     const form = document.createElement("form");
     form.classList.add("checkout-form");
 
@@ -50,6 +51,7 @@ export class CheckoutView extends HTMLElement {
     nameInput.id = "customerName";
     nameInput.name = "customerName";
     nameInput.required = true;
+    nameInput.value = customer?.fullname ?? "";
 
     form.appendChild(nameLabel);
     form.appendChild(nameInput);
@@ -64,6 +66,7 @@ export class CheckoutView extends HTMLElement {
     emailInput.id = "customerEmail";
     emailInput.name = "customerEmail";
     emailInput.required = true;
+    emailInput.value = customer?.username ?? "";
 
     form.appendChild(emailLabel);
     form.appendChild(emailInput);
@@ -91,6 +94,7 @@ export class CheckoutView extends HTMLElement {
     streetInput.id = "customerStreet";
     streetInput.name = "customerStreet";
     streetInput.required = true;
+    streetInput.value = customer?.street ?? "";
 
     form.appendChild(streetLabel);
     form.appendChild(streetInput);
@@ -105,6 +109,7 @@ export class CheckoutView extends HTMLElement {
     zipInput.id = "customerZip";
     zipInput.name = "customerZip";
     zipInput.required = true;
+    zipInput.value = customer?.zipcode ?? "";
 
     form.appendChild(zipLabel);
     form.appendChild(zipInput);
@@ -119,6 +124,7 @@ export class CheckoutView extends HTMLElement {
     cityInput.id = "customerCity";
     cityInput.name = "customerCity";
     cityInput.required = true;
+    cityInput.value = customer?.city ?? "";
 
     form.appendChild(cityLabel);
     form.appendChild(cityInput);
@@ -133,6 +139,7 @@ export class CheckoutView extends HTMLElement {
     countryInput.id = "customerCountry";
     countryInput.name = "customerCountry";
     countryInput.required = true;
+    countryInput.value = customer?.country ?? "";
 
     form.appendChild(countryLabel);
     form.appendChild(countryInput);
