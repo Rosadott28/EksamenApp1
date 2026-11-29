@@ -4,7 +4,7 @@ export class UserForumView extends HTMLElement {
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
-    
+
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
     styleLink.href = "./user.css";
@@ -21,7 +21,6 @@ export class UserForumView extends HTMLElement {
 
     const messageContainer = document.createElement("div");
     this.messageContainer = messageContainer;
-
 
     const theForm = document.createElement("form");
     const headingLabel = document.createElement("label");
